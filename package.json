@@ -1,0 +1,25 @@
+{
+  "name": "medmarket",
+  "version": "1.0.0",
+  "description": "MedMarket is a MERN stack-based pharmaceutical e-commerce platform designed for seamless online shopping of medical products.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/elmahdigaga/MedMarket.git"
+  },
+  "keywords": [
+    "MedMarket",
+    "MERN",
+    "Ecommerce",
+    "FullStack"
+  ],
+  "author": "EL MAHDI GAGA",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/elmahdigaga/MedMarket/issues"
+  },
+  "homepage": "https://github.com/elmahdigaga/MedMarket#readme"
+}
