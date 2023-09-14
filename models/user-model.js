@@ -1,5 +1,6 @@
 const mongoose = require("mongoose");
 const uuid = require("uuid/v4");
+const crypto = require("crypto");
 
 const { Schema } = mongoose;
 
@@ -37,8 +38,29 @@ const userSchema = new Schema(
     { timestamps: true }
 );
 
-userSchema.virtual("password").set(function (password) {
-    this._password = password;
-    this.salt = uuid();
-    this.hash = cryptPassword(password);
-});
+userSchema
+    .virtual("password")
+    .set(function (password) {
+        this._password = password;
+        this.salt = uuid();
+        this.hash = cryptPassword(password);
+    })
+    .get(function () {
+        return this._password;
+    });
+
+userSchema.methods = {
+    cryptPassword: function (password) {
+        if (!password) return "";
+
+        try {
+            return crypto
+                .createHmac("sha256", this.salt)
+                .update(password)
+                .digest("hex");
+        } catch (error) {
+            console.error(error);
+            return "";
+        }
+    },
+};
