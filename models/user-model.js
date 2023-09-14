@@ -1,5 +1,5 @@
 const mongoose = require("mongoose");
-const uuid = require("uuid").v4;
+const uuid = require("uuid/v4");
 
 const { Schema } = mongoose;
 
@@ -36,3 +36,9 @@ const userSchema = new Schema(
     },
     { timestamps: true }
 );
+
+userSchema.virtual("password").set(function (password) {
+    this._password = password;
+    this.salt = uuid();
+    this.hash = cryptPassword(password);
+});
