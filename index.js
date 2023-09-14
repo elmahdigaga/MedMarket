@@ -14,6 +14,9 @@ const port = process.env.PORT || 3000;
 // Connect to the database
 connectDatabase();
 
+// Middlewares
+app.use(express.json());
+
 // Routes
 app.use("/api/users", usersRouter);
 

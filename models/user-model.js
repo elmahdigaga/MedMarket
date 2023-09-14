@@ -1,5 +1,5 @@
 const mongoose = require("mongoose");
-const uuid = require("uuid/v4");
+const uuid = require("uuid").v4;
 const crypto = require("crypto");
 
 const { Schema } = mongoose;
@@ -28,6 +28,11 @@ const userSchema = new Schema(
             match: /\S+@\S+\.\S+/,
             index: true,
         },
+        location: {
+            address: String,
+            city: String,
+            zipCode: Number,
+        },
         role: {
             type: Number,
             default: 0,
@@ -43,7 +48,7 @@ userSchema
     .set(function (password) {
         this._password = password;
         this.salt = uuid();
-        this.hash = cryptPassword(password);
+        this.hash = this.cryptPassword(password);
     })
     .get(function () {
         return this._password;
