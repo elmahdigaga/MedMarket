@@ -4,8 +4,8 @@ const { catchAsyncErr } = require("../utils/catch-async-err");
 
 const router = express.Router();
 
-router.get("/", catchAsyncErr(usersController.get));
-router.get("/:id", catchAsyncErr(usersController.getById));
+router.get("/", catchAsyncErr(usersController.getUsers));
+router.get("/:id", catchAsyncErr(usersController.getUserById));
 router.post("/");
 router.patch("/:id");
 router.delete("/:id");
