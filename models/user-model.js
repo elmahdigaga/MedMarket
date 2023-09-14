@@ -1,0 +1,36 @@
+const mongoose = require("mongoose");
+const { Schema } = mongoose;
+
+const userSchema = new Schema(
+    {
+        firstName: {
+            type: String,
+            trim: true,
+            minlength: 3,
+            maxlength: 50,
+            required: true,
+        },
+        lastName: {
+            type: String,
+            trim: true,
+            minlength: 3,
+            maxlength: 50,
+            required: true,
+        },
+        email: {
+            type: String,
+            lowercase: true,
+            required: true,
+            unique: true,
+            match: /\S+@\S+\.\S+/,
+            index: true,
+        },
+        role: {
+            type: Number,
+            default: 0,
+        },
+        hash: String,
+        salt: String,
+    },
+    { timestamps: true }
+);

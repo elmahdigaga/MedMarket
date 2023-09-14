@@ -4,7 +4,7 @@ require("dotenv").config();
 
 // Local Modules
 const { connectDatabase } = require("./config/database");
-const { errorHandler } = require("./middleware/error-handler");
+const { errorHandler } = require("./middlewares/error-handler");
 const usersRouter = require("./routes/users-router");
 
 // Config
