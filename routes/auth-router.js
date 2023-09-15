@@ -13,10 +13,6 @@ router.post(
     catchAsyncErr(authController.register)
 );
 
-router.post(
-    "/logout",
-    authValidator.logout,
-    catchAsyncErr(authController.logout)
-);
+router.get("/logout", catchAsyncErr(authController.logout));
 
 module.exports = router;

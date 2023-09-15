@@ -1,5 +1,6 @@
 // NPM Modules
 const express = require("express");
+const cookieParser = require("cookie-parser");
 require("dotenv").config();
 
 // Local Modules
@@ -17,6 +18,7 @@ connectDatabase();
 
 // Middlewares
 app.use(express.json());
+app.use(cookieParser());
 
 // Routes
 app.use("/api/users", usersRouter);

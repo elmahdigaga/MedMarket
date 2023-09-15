@@ -1,4 +1,5 @@
 const userModel = require("../models/user-model");
+const jwt = require("jsonwebtoken");
 
 const login = async (req, res) => {
     const { email, password } = req.body;
@@ -6,12 +7,22 @@ const login = async (req, res) => {
     const user = await userModel.findOne({ email });
 
     if (!user) {
-        return res.status(400).send({ error: "No user found with this email" });
+        return res.status(400).json({ error: "No user found with this email" });
     }
 
-    if (!user.authenticate()) {
-        return res.status(401).send({ error: "Wrong password" });
+    if (!user.authenticate(password)) {
+        return res.status(401).json({ error: "Wrong password" });
     }
+
+    const token = jwt.sign({ _id: user._id }, process.env.JWT_SECRET);
+
+    res.cookie("token", token, { expire: new Date() + 86400000 });
+
+    const { _id, firstName, lastName, location } = user;
+    res.status(200).json({
+        token,
+        user: { _id, firstName, lastName, email, location },
+    });
 };
 
 const register = async (req, res) => {
@@ -25,11 +36,13 @@ const register = async (req, res) => {
         password,
     });
 
-    res.status(201).send({ user });
+    res.status(201).json({ user });
 };
 
 const logout = async (req, res) => {
-    const { id } = req.params;
+    res.clearCookie("token");
+
+    res.status(200).json({ message: "User logged out" });
 };
 
 module.exports = { login, register, logout };

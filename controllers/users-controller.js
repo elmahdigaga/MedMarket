@@ -4,10 +4,10 @@ const getUsers = async (req, res) => {
     const users = await userModel.find();
 
     if (users.length === 0) {
-        return res.status(404).send({ message: "No users found" });
+        return res.status(404).json({ message: "No users found" });
     }
 
-    res.status(200).send({ users });
+    res.status(200).json({ users });
 };
 
 const getUserById = async (req, res) => {
@@ -16,10 +16,10 @@ const getUserById = async (req, res) => {
     const user = await userModel.findOne({ _id: id });
 
     if (!user) {
-        return res.status(404).send({ message: "User not found" });
+        return res.status(404).json({ message: "User not found" });
     }
 
-    res.status(200).send({ user });
+    res.status(200).json({ user });
 };
 
 const postUser = async (req, res) => {
@@ -33,7 +33,7 @@ const postUser = async (req, res) => {
         password,
     });
 
-    res.status(201).send({ user });
+    res.status(201).json({ user });
 };
 
 const patchUser = async (req, res) => {
@@ -51,7 +51,7 @@ const patchUser = async (req, res) => {
         }
     );
 
-    res.status(200).send({ user });
+    res.status(200).json({ user });
 };
 
 const deleteUser = async (req, res) => {
@@ -59,7 +59,7 @@ const deleteUser = async (req, res) => {
 
     const user = await userModel.findOneAndDelete({ _id: id });
 
-    res.status(200).send({ user });
+    res.status(200).json({ user });
 };
 
 module.exports = { getUsers, getUserById, postUser, patchUser, deleteUser };

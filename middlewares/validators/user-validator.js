@@ -23,7 +23,7 @@ function userValidator(req, res, next) {
         password,
     });
     if (error) {
-        return res.status(400).send({ error: error.message });
+        return res.status(400).json({ error: error.message });
     }
 
     next();
