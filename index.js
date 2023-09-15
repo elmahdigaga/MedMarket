@@ -6,6 +6,7 @@ require("dotenv").config();
 const { connectDatabase } = require("./config/database");
 const { errorHandler } = require("./middlewares/error-handler");
 const usersRouter = require("./routes/users-router");
+const authRouter = require("./routes/auth-router");
 
 // Config
 const app = express();
@@ -19,6 +20,7 @@ app.use(express.json());
 
 // Routes
 app.use("/api/users", usersRouter);
+app.use("/api/auth", authRouter);
 
 // Error handling middleware
 app.use(errorHandler);
