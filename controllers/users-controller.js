@@ -15,6 +15,10 @@ const getUserById = async (req, res) => {
 
     const user = await userModel.findOne({ _id: id });
 
+    if (!user) {
+        return res.status(404).send({ message: "User not found" });
+    }
+
     res.status(200).send({ user });
 };
 
@@ -33,11 +37,29 @@ const postUser = async (req, res) => {
 };
 
 const patchUser = async (req, res) => {
-    res.status(200).send({ message: "Patch route" });
+    const { id } = req.params;
+    const { firstName, lastName, email, location, password } = req.body;
+
+    const user = await userModel.findOneAndUpdate(
+        { _id: id },
+        {
+            firstName,
+            lastName,
+            email,
+            location,
+            password,
+        }
+    );
+
+    res.status(200).send({ user });
 };
 
 const deleteUser = async (req, res) => {
-    res.status(200).send({ message: "Delete route" });
+    const { id } = req.params;
+
+    const user = await userModel.findOneAndDelete({ _id: id });
+
+    res.status(200).send({ user });
 };
 
 module.exports = { getUsers, getUserById, postUser, patchUser, deleteUser };
