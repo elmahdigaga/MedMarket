@@ -68,6 +68,9 @@ userSchema.methods = {
             return "";
         }
     },
+    authenticate: function (password) {
+        return this.cryptPassword(password) === this.hash;
+    },
 };
 
 const User = mongoose.model("User", userSchema);
