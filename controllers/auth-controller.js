@@ -4,8 +4,13 @@ const login = async (req, res) => {
     const { email, password } = req.body;
 
     const user = await userModel.findOne({ email });
+
     if (!user) {
         return res.status(400).send({ error: "No user found with this email" });
+    }
+
+    if (!user.authenticate()) {
+        return res.status(401).send({ error: "Wrong password" });
     }
 };
 
