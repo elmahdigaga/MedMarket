@@ -10,14 +10,14 @@ const userSchema = new Schema(
             type: String,
             trim: true,
             minlength: 3,
-            maxlength: 50,
+            maxlength: 30,
             required: true,
         },
         lastName: {
             type: String,
             trim: true,
             minlength: 3,
-            maxlength: 50,
+            maxlength: 30,
             required: true,
         },
         email: {
