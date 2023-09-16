@@ -7,6 +7,10 @@ const requireLogin = expressjwt({
 });
 
 const isAuth = (req, res, next) => {
+    if (req.auth.role === 1) {
+        return next();
+    }
+
     const user = req.auth && req.params.id === req.auth._id;
 
     if (!user) {
