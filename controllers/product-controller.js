@@ -30,6 +30,7 @@ const postProduct = async (req, res) => {
     let data;
     let image;
     const form = formidable({});
+    form.keepExtensions = true;
     form.parse(req, (err, fields, files) => {
         if (err) {
             return res.status(400).json({ error: "Image not uploaded" });
@@ -57,6 +58,7 @@ const patchProduct = async (req, res) => {
     let data;
     let image;
     const form = formidable({});
+    form.keepExtensions = true;
     form.parse(req, (err, fields, files) => {
         if (err) {
             return res.status(400).json({ error: "Image not uploaded" });

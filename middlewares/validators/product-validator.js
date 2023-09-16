@@ -5,7 +5,6 @@ const productSchema = Joi.object({
     description: Joi.string().max(30).required().escapeHTML(),
     price: Joi.number().required(),
     quantity: Joi.number().required(),
-    image: Joi.string().required().escapeHTML(),
 });
 
 function productValidator(req, res, next) {
@@ -16,7 +15,6 @@ function productValidator(req, res, next) {
         description,
         price,
         quantity,
-        image,
     });
     if (error) {
         return res.status(400).json({ error: error.message });
