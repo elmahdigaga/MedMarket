@@ -1,4 +1,6 @@
 const productModel = require("../models/product-model");
+const formidable = require("formidable");
+const fs = require("fs");
 
 const getProducts = async (req, res) => {
     const products = await productModel.find();
@@ -25,18 +27,33 @@ const getProductById = async (req, res) => {
 };
 
 const postProduct = async (req, res) => {
-    const { name, description, price, quantity, image, category } = req.body;
+    const form = formidable({});
+    form.parse(req, (err, fields, files) => {
+        if (err) {
+            return res.status(400).json({ error: "Image not uploaded" });
+        }
 
-    const product = await productModel.create({
-        name,
-        description,
-        price,
-        quantity,
-        image,
-        category,
+        const { name, description, price, quantity, category } = fields;
+        let product = new productModel({
+            name,
+            description,
+            price,
+            quantity,
+            category,
+        });
+        if (fields.image) {
+            product.image.data = fs.readFileSync(files.image.path);
+            product.image.contentType = files.image.type;
+        }
+
+        product.save((err, product) => {
+            if (err) {
+                return res.status(400).json({ error: "Product not created" });
+            }
+
+            res.status(201).json({ product });
+        });
     });
-
-    res.status(201).json({ product });
 };
 
 const patchProduct = async (req, res) => {
