@@ -21,7 +21,7 @@ const productSchema = new Schema(
             type: Buffer,
             contentType: String,
         },
-        categoryId: {
+        category: {
             type: Schema.Types.ObjectId,
             ref: "Category",
         },
