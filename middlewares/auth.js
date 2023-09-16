@@ -6,4 +6,14 @@ const requireLogin = expressjwt({
     userProperty: "auth",
 });
 
-module.exports = { requireLogin };
+const isAuth = (req, res, next) => {
+    const user = req.auth && req.params.id === req.auth._id;
+
+    if (!user) {
+        return res.status(403).json({ error: "Access denied" });
+    }
+
+    next();
+};
+
+module.exports = { requireLogin, isAuth };
