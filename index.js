@@ -9,6 +9,7 @@ const { errorHandler } = require("./middlewares/error-handler");
 const usersRouter = require("./routes/user-router");
 const authRouter = require("./routes/auth-router");
 const categoryRouter = require("./routes/category-router");
+const productRouter = require("./routes/product-router");
 
 // Config
 const app = express();
@@ -24,6 +25,7 @@ app.use(cookieParser());
 // Routes
 app.use("/api/users", usersRouter);
 app.use("/api/categories", categoryRouter);
+app.use("/api/products", productRouter);
 app.use("/api", authRouter);
 
 // Error handling middleware
