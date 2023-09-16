@@ -16,4 +16,14 @@ const isAuth = (req, res, next) => {
     next();
 };
 
-module.exports = { requireLogin, isAuth };
+const isAdmin = (req, res, next) => {
+    if (req.auth.role === 0) {
+        return res
+            .status(403)
+            .json({ error: "Access denied, Must be an Admin" });
+    }
+
+    next();
+};
+
+module.exports = { requireLogin, isAuth, isAdmin };
