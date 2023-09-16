@@ -18,9 +18,7 @@ const isAuth = (req, res, next) => {
 
 const isAdmin = (req, res, next) => {
     if (req.auth.role === 0) {
-        return res
-            .status(403)
-            .json({ error: "Access denied, Must be an Admin" });
+        return res.status(403).json({ error: "Access denied" });
     }
 
     next();
