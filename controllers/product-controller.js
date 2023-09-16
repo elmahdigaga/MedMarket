@@ -13,7 +13,9 @@ const getProducts = async (req, res) => {
 const getProductById = async (req, res) => {
     const { id } = req.params;
 
-    const product = await productModel.findOne({ _id: id });
+    const product = await productModel
+        .findOne({ _id: id })
+        .populate("categoryId");
 
     if (!product) {
         return res.status(404).json({ message: "Product not found" });
