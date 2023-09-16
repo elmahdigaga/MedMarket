@@ -18,10 +18,10 @@ const login = async (req, res) => {
 
     res.cookie("token", token, { expire: new Date() + 86400000 });
 
-    const { _id, firstName, lastName, location } = user;
+    const { _id, firstName, lastName, location, role } = user;
     res.status(200).json({
         token,
-        user: { _id, firstName, lastName, email, location },
+        user: { _id, firstName, lastName, email, location, role },
     });
 };
 
