@@ -27,38 +27,48 @@ const getProductById = async (req, res) => {
 };
 
 const postProduct = async (req, res) => {
+    let data;
+    let image;
     const form = formidable({});
     form.parse(req, (err, fields, files) => {
         if (err) {
             return res.status(400).json({ error: "Image not uploaded" });
         }
-
-        const { name, description, price, quantity, category } = fields;
-        let product = new productModel({
-            name,
-            description,
-            price,
-            quantity,
-            category,
-        });
+        data = fields;
         if (fields.image) {
-            product.image.data = fs.readFileSync(files.image.path);
-            product.image.contentType = files.image.type;
+            image.data = fs.readFileSync(files.image.path);
+            image.contentType = files.image.type;
         }
-
-        product.save((err, product) => {
-            if (err) {
-                return res.status(400).json({ error: "Product not created" });
-            }
-
-            res.status(201).json({ product });
-        });
     });
+    const { name, description, price, quantity, category } = data;
+
+    const product = await productModel.create({
+        name,
+        description,
+        price,
+        quantity,
+        image,
+        category,
+    });
+    res.status(201).json({ product });
 };
 
 const patchProduct = async (req, res) => {
+    let data;
+    let image;
+    const form = formidable({});
+    form.parse(req, (err, fields, files) => {
+        if (err) {
+            return res.status(400).json({ error: "Image not uploaded" });
+        }
+        data = fields;
+        if (fields.image) {
+            image.data = fs.readFileSync(files.image.path);
+            image.contentType = files.image.type;
+        }
+    });
     const { id } = req.params;
-    const { name, description, price, quantity, image, category } = req.body;
+    const { name, description, price, quantity, category } = data;
 
     const product = await productModel.findOneAndUpdate(
         { _id: id },
@@ -71,7 +81,6 @@ const patchProduct = async (req, res) => {
             category,
         }
     );
-
     res.status(200).json({ product });
 };
 
