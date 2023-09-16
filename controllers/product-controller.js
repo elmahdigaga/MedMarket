@@ -23,11 +23,15 @@ const getProductById = async (req, res) => {
 };
 
 const postProduct = async (req, res) => {
-    const { name, description } = req.body;
+    const { name, description, price, quantity, image, categoryId } = req.body;
 
     const product = await productModel.create({
         name,
         description,
+        price,
+        quantity,
+        image,
+        categoryId,
     });
 
     res.status(201).json({ product });
@@ -35,13 +39,17 @@ const postProduct = async (req, res) => {
 
 const patchProduct = async (req, res) => {
     const { id } = req.params;
-    const { name, description } = req.body;
+    const { name, description, price, quantity, image, categoryId } = req.body;
 
     const product = await productModel.findOneAndUpdate(
         { _id: id },
         {
             name,
             description,
+            price,
+            quantity,
+            image,
+            categoryId,
         }
     );
 
