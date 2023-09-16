@@ -1,5 +1,5 @@
 const express = require("express");
-const categoriesController = require("../controllers/categories-controller");
+const categoryController = require("../controllers/category-controller");
 const { catchAsyncErr } = require("../utils/catch-async-err");
 const { idValidator } = require("../middlewares/validators/id-validator");
 const {
@@ -13,21 +13,21 @@ router.get(
     "/",
     requireLogin,
     isAdmin,
-    catchAsyncErr(categoriesController.getCategories)
+    catchAsyncErr(categoryController.getCategories)
 );
 router.get(
     "/:id",
     requireLogin,
     isAdmin,
     idValidator,
-    catchAsyncErr(categoriesController.getCategoryById)
+    catchAsyncErr(categoryController.getCategoryById)
 );
 router.post(
     "/",
     requireLogin,
     isAdmin,
     categoryValidator,
-    catchAsyncErr(categoriesController.postCategory)
+    catchAsyncErr(categoryController.postCategory)
 );
 router.patch(
     "/:id",
@@ -35,14 +35,14 @@ router.patch(
     isAdmin,
     idValidator,
     categoryValidator,
-    catchAsyncErr(categoriesController.patchCategory)
+    catchAsyncErr(categoryController.patchCategory)
 );
 router.delete(
     "/:id",
     requireLogin,
     isAdmin,
     idValidator,
-    catchAsyncErr(categoriesController.deleteCategory)
+    catchAsyncErr(categoryController.deleteCategory)
 );
 
 module.exports = router;

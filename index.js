@@ -6,9 +6,9 @@ require("dotenv").config();
 // Local Modules
 const { connectDatabase } = require("./config/database");
 const { errorHandler } = require("./middlewares/error-handler");
-const usersRouter = require("./routes/users-router");
+const usersRouter = require("./routes/user-router");
 const authRouter = require("./routes/auth-router");
-const categoriesRouter = require("./routes/categories-router");
+const categoryRouter = require("./routes/category-router");
 
 // Config
 const app = express();
@@ -23,7 +23,7 @@ app.use(cookieParser());
 
 // Routes
 app.use("/api/users", usersRouter);
-app.use("/api/categories", categoriesRouter);
+app.use("/api/categories", categoryRouter);
 app.use("/api", authRouter);
 
 // Error handling middleware
