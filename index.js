@@ -8,6 +8,7 @@ const { connectDatabase } = require("./config/database");
 const { errorHandler } = require("./middlewares/error-handler");
 const usersRouter = require("./routes/users-router");
 const authRouter = require("./routes/auth-router");
+const categoriesRouter = require("./routes/categories-router");
 
 // Config
 const app = express();
@@ -22,6 +23,7 @@ app.use(cookieParser());
 
 // Routes
 app.use("/api/users", usersRouter);
+app.use("/api/categories", categoriesRouter);
 app.use("/api", authRouter);
 
 // Error handling middleware
