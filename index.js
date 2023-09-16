@@ -22,7 +22,7 @@ app.use(cookieParser());
 
 // Routes
 app.use("/api/users", usersRouter);
-app.use("/api/auth", authRouter);
+app.use("/api", authRouter);
 
 // Error handling middleware
 app.use(errorHandler);
