@@ -2,6 +2,7 @@ const express = require("express");
 const authController = require("../controllers/auth-controller");
 const authValidator = require("../middlewares/validators/auth-validator");
 const { catchAsyncErr } = require("../utils/catch-async-err");
+const { requireLogin } = require("../middlewares/auth");
 
 const router = express.Router();
 
@@ -13,6 +14,6 @@ router.post(
     catchAsyncErr(authController.register)
 );
 
-router.get("/logout", catchAsyncErr(authController.logout));
+router.get("/logout", requireLogin, catchAsyncErr(authController.logout));
 
 module.exports = router;
