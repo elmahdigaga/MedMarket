@@ -8,7 +8,7 @@ const productSchema = Joi.object({
 });
 
 function productValidator(req, res, next) {
-    const { name, description, price, quantity, image } = req.body;
+    const { name, description, price, quantity } = req.body;
 
     const { error } = productSchema.validate({
         name,

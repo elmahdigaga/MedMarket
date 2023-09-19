@@ -1,6 +1,4 @@
 const productModel = require("../models/product-model");
-const formidable = require("formidable");
-const fs = require("fs");
 
 const getProducts = async (req, res) => {
     const products = await productModel.find();
@@ -27,21 +25,18 @@ const getProductById = async (req, res) => {
 };
 
 const postProduct = async (req, res) => {
-    let data;
-    let image;
-    const form = formidable({});
-    form.keepExtensions = true;
-    form.parse(req, (err, fields, files) => {
-        if (err) {
-            return res.status(400).json({ error: "Image not uploaded" });
-        }
-        data = fields;
-        if (fields.image) {
-            image.data = fs.readFileSync(files.image.path);
-            image.contentType = files.image.type;
-        }
-    });
-    const { name, description, price, quantity, category } = data;
+    const { name, description, price, quantity, category } = req.body;
+
+    const image = {
+        data: req.files.image.data,
+        contentType: req.files.image.mimetype,
+    };
+    if (!image) {
+        return res.status(400).json({ error: "Image not uploaded" });
+    }
+    if (/^image/.test(image.mimetype)) {
+        return res.status(400).json({ error: "Uploaded file is not an image" });
+    }
 
     const product = await productModel.create({
         name,
@@ -51,26 +46,21 @@ const postProduct = async (req, res) => {
         image,
         category,
     });
+
     res.status(201).json({ product });
 };
 
 const patchProduct = async (req, res) => {
-    let data;
-    let image;
-    const form = formidable({});
-    form.keepExtensions = true;
-    form.parse(req, (err, fields, files) => {
-        if (err) {
-            return res.status(400).json({ error: "Image not uploaded" });
-        }
-        data = fields;
-        if (fields.image) {
-            image.data = fs.readFileSync(files.image.path);
-            image.contentType = files.image.type;
-        }
-    });
     const { id } = req.params;
-    const { name, description, price, quantity, category } = data;
+    const { name, description, price, quantity, category } = req.body;
+
+    const image = { data: req.files.data, contentType: req.files.mimetype };
+    if (!image) {
+        return res.status(400).json({ error: "Image not uploaded" });
+    }
+    if (/^image/.test(image.mimetype)) {
+        return res.status(400).json({ error: "Uploaded file is not an image" });
+    }
 
     const product = await productModel.findOneAndUpdate(
         { _id: id },
@@ -83,6 +73,7 @@ const patchProduct = async (req, res) => {
             category,
         }
     );
+
     res.status(200).json({ product });
 };
 

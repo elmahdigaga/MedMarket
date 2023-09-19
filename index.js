@@ -1,6 +1,7 @@
 // NPM Modules
 const express = require("express");
 const cookieParser = require("cookie-parser");
+const fileUpload = require("express-fileupload");
 require("dotenv").config();
 
 // Local Modules
@@ -21,6 +22,14 @@ connectDatabase();
 // Middlewares
 app.use(express.json());
 app.use(cookieParser());
+app.use(
+    fileUpload({
+        limits: {
+            fileSize: 10000000, // 10MB
+        },
+        abortOnLimit: true,
+    })
+);
 
 // Routes
 app.use("/api/users", usersRouter);
