@@ -18,6 +18,40 @@ const getProducts = async (req, res) => {
     res.status(200).json({ products });
 };
 
+const searchProduct = async (req, res) => {
+    const sortBy = req.query.sortBy ? req.query.sortBy : "_id";
+    const order = req.query.order ? req.query.order : "asc";
+    const limit = req.query.limit ? parseInt(req.query.limit) : 20;
+    const skip = req.query.skip ? parseInt(req.query.skip) : 0;
+
+    let findArgs = {};
+    for (let key in req.body.filters) {
+        if (req.body.filters[key].length > 0) {
+            if (key === "price") {
+                findArgs[key] = {
+                    $gte: req.body.filters[key][0],
+                    $lte: req.body.filters[key][1],
+                };
+            } else {
+                findArgs[key] = req.body.filters[key];
+            }
+        }
+    }
+
+    const products = await productModel
+        .find(findArgs)
+        .populate("category")
+        .sort([[sortBy, order]])
+        .limit(limit)
+        .skip(skip);
+
+    if (products.length === 0) {
+        return res.status(404).json({ error: "No products found" });
+    }
+
+    res.status(200).json({ products });
+};
+
 const getProductById = async (req, res) => {
     const { id } = req.params;
 
@@ -118,6 +152,7 @@ const deleteProduct = async (req, res) => {
 
 module.exports = {
     getProducts,
+    searchProduct,
     getProductById,
     getRelatedProducts,
     postProduct,
