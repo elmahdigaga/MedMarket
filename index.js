@@ -25,7 +25,7 @@ app.use(cookieParser());
 app.use(
     fileUpload({
         limits: {
-            fileSize: 10000000, // 10MB
+            fileSize: 4000000, // 4MB
         },
         abortOnLimit: true,
     })
