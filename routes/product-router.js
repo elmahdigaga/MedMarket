@@ -25,6 +25,13 @@ router.get(
     catchAsyncErr(productController.getRelatedProducts)
 );
 
+router.get(
+    "/image/:id",
+    requireLogin,
+    idValidator,
+    catchAsyncErr(productController.getProductImage)
+);
+
 router.post(
     "/",
     requireLogin,
@@ -36,7 +43,7 @@ router.post(
 router.post(
     "/search",
     requireLogin,
-    catchAsyncErr(productController.searchProduct)
+    catchAsyncErr(productController.searchProducts)
 );
 
 router.patch(
