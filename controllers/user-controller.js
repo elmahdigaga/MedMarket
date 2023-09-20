@@ -11,7 +11,7 @@ const getUsers = async (req, res) => {
         .limit(limit);
 
     if (users.length === 0) {
-        return res.status(404).json({ message: "No users found" });
+        return res.status(404).json({ error: "No users found" });
     }
 
     res.status(200).json({ users });
@@ -23,7 +23,7 @@ const getUserById = async (req, res) => {
     const user = await userModel.findOne({ _id: id });
 
     if (!user) {
-        return res.status(404).json({ message: "User not found" });
+        return res.status(404).json({ error: "User not found" });
     }
 
     res.status(200).json({ user });

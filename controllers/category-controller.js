@@ -11,7 +11,7 @@ const getCategories = async (req, res) => {
         .limit(limit);
 
     if (categories.length === 0) {
-        return res.status(404).json({ message: "No categories found" });
+        return res.status(404).json({ error: "No categories found" });
     }
 
     res.status(200).json({ categories });
@@ -23,7 +23,7 @@ const getCategoryById = async (req, res) => {
     const category = await categoryModel.findOne({ _id: id });
 
     if (!category) {
-        return res.status(404).json({ message: "Category not found" });
+        return res.status(404).json({ error: "Category not found" });
     }
 
     res.status(200).json({ category });
