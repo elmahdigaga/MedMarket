@@ -1,7 +1,14 @@
 const categoryModel = require("../models/category-model");
 
 const getCategories = async (req, res) => {
-    const categories = await categoryModel.find();
+    const sortBy = req.query.sortBy ? req.query.sortBy : "_id";
+    const order = req.query.order ? req.query.order : "asc";
+    const limit = req.query.limit ? req.query.limit : 20;
+
+    const categories = await categoryModel
+        .find()
+        .sort([[sortBy, order]])
+        .limit(limit);
 
     if (categories.length === 0) {
         return res.status(404).json({ message: "No categories found" });
