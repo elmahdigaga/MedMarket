@@ -12,6 +12,12 @@ const router = express.Router();
 router.get("/", requireLogin, catchAsyncErr(productController.getProducts));
 
 router.get(
+    "/search",
+    requireLogin,
+    catchAsyncErr(productController.searchProduct)
+);
+
+router.get(
     "/:id",
     requireLogin,
     idValidator,
