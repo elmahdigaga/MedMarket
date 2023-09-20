@@ -4,7 +4,9 @@
     "description": "MedMarket is a MERN stack-based pharmaceutical e-commerce platform designed for seamless online shopping of medical products.",
     "main": "index.js",
     "scripts": {
-        "dev": "nodemon ."
+        "dev": "nodemon .",
+        "categorySeeder": "node ./seeds/category-seeder",
+        "productSeeder": "node ./seeds/product-seeder"
     },
     "repository": {
         "type": "git",
