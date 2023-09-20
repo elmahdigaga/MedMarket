@@ -7,6 +7,7 @@ const getProducts = async (req, res) => {
 
     const products = await productModel
         .find()
+        .select("-image")
         .populate("category")
         .sort([[sortBy, order]])
         .limit(limit);
@@ -23,6 +24,7 @@ const getProductById = async (req, res) => {
 
     const product = await productModel
         .findOne({ _id: id })
+        .select("-image")
         .populate("category");
 
     if (!product) {
@@ -44,6 +46,7 @@ const getRelatedProducts = async (req, res) => {
             _id: { $ne: id },
             category: product.category,
         })
+        .select("-image")
         .populate("category")
         .sort([[sortBy, order]])
         .limit(limit);
