@@ -19,7 +19,7 @@ router.get(
 );
 
 router.get(
-    "related/:id",
+    "/related/:id",
     requireLogin,
     idValidator,
     catchAsyncErr(productController.getRelatedProducts)
