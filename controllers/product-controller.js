@@ -12,7 +12,7 @@ const getProducts = async (req, res) => {
         .limit(limit);
 
     if (products.length === 0) {
-        return res.status(404).json({ message: "No products found" });
+        return res.status(404).json({ error: "No products found" });
     }
 
     res.status(200).json({ products });
@@ -26,10 +26,33 @@ const getProductById = async (req, res) => {
         .populate("category");
 
     if (!product) {
-        return res.status(404).json({ message: "Product not found" });
+        return res.status(404).json({ error: "Product not found" });
     }
 
     res.status(200).json({ product });
+};
+
+const getRelatedProducts = async (req, res) => {
+    const { id } = req.params;
+    const sortBy = req.query.sortBy ? req.query.sortBy : "_id";
+    const order = req.query.order ? req.query.order : "asc";
+    const limit = req.query.limit ? parseInt(req.query.limit) : 20;
+
+    const product = await productModel.findOne({ _id: id });
+    const products = await productModel
+        .find({
+            _id: { $ne: id },
+            category: product.category,
+        })
+        .populate("category")
+        .sort([[sortBy, order]])
+        .limit(limit);
+
+    if (products.length === 0) {
+        return res.status(404).json({ error: "No products found" });
+    }
+
+    res.status(200).json({ products });
 };
 
 const postProduct = async (req, res) => {
@@ -96,6 +119,7 @@ const deleteProduct = async (req, res) => {
 module.exports = {
     getProducts,
     getProductById,
+    getRelatedProducts,
     postProduct,
     patchProduct,
     deleteProduct,
