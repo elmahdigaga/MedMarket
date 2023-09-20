@@ -1,7 +1,15 @@
 const productModel = require("../models/product-model");
 
 const getProducts = async (req, res) => {
-    const products = await productModel.find();
+    const sortBy = req.query.sortBy ? req.query.sortBy : "_id";
+    const order = req.query.order ? req.query.order : "asc";
+    const limit = req.query.limit ? req.query.limit : 20;
+
+    const products = await productModel
+        .find()
+        .populate("category")
+        .sort([[sortBy, order]])
+        .limit(limit);
 
     if (products.length === 0) {
         return res.status(404).json({ message: "No products found" });
