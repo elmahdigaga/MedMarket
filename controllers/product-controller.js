@@ -49,8 +49,8 @@ const postProduct = async (req, res) => {
     const product = await productModel.create({
         name,
         description,
-        price: parseInt(price),
-        quantity: parseInt(quantity),
+        price: parseFloat(price),
+        quantity: parseFloat(quantity),
         image,
         category,
     });
@@ -75,8 +75,8 @@ const patchProduct = async (req, res) => {
         {
             name,
             description,
-            price: parseInt(price),
-            quantity: parseInt(quantity),
+            price: parseFloat(price),
+            quantity: parseFloat(quantity),
             image,
             category,
         }
