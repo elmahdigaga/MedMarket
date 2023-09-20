@@ -55,7 +55,8 @@ const patchUser = async (req, res) => {
             email,
             location,
             password,
-        }
+        },
+        { new: true }
     );
 
     res.status(200).json({ user });

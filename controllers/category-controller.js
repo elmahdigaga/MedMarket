@@ -49,7 +49,8 @@ const patchCategory = async (req, res) => {
         {
             name,
             description,
-        }
+        },
+        { new: true }
     );
 
     res.status(200).json({ category });

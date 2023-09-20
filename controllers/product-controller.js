@@ -151,7 +151,8 @@ const patchProduct = async (req, res) => {
             quantity: parseFloat(quantity),
             image,
             category,
-        }
+        },
+        { new: true }
     );
 
     res.status(200).json({ product });
