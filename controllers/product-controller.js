@@ -3,7 +3,7 @@ const productModel = require("../models/product-model");
 const getProducts = async (req, res) => {
     const sortBy = req.query.sortBy ? req.query.sortBy : "_id";
     const order = req.query.order ? req.query.order : "asc";
-    const limit = req.query.limit ? req.query.limit : 20;
+    const limit = req.query.limit ? parseInt(req.query.limit) : 20;
 
     const products = await productModel
         .find()
@@ -49,8 +49,8 @@ const postProduct = async (req, res) => {
     const product = await productModel.create({
         name,
         description,
-        price,
-        quantity,
+        price: parseInt(price),
+        quantity: parseInt(quantity),
         image,
         category,
     });
@@ -75,8 +75,8 @@ const patchProduct = async (req, res) => {
         {
             name,
             description,
-            price,
-            quantity,
+            price: parseInt(price),
+            quantity: parseInt(quantity),
             image,
             category,
         }

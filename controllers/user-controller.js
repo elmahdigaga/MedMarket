@@ -3,7 +3,7 @@ const userModel = require("../models/user-model");
 const getUsers = async (req, res) => {
     const sortBy = req.query.sortBy ? req.query.sortBy : "_id";
     const order = req.query.order ? req.query.order : "asc";
-    const limit = req.query.limit ? req.query.limit : 20;
+    const limit = req.query.limit ? parseInt(req.query.limit) : 20;
 
     const users = await userModel
         .find()
