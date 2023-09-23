@@ -31,10 +31,10 @@ const getReviewById = async (req, res) => {
 };
 
 const postReview = async (req, res) => {
-    const { user, product, content } = req.body;
+    const { product, content } = req.body;
 
     const review = await reviewModel.create({
-        user,
+        user: req.auth._id,
         product,
         content,
     });
@@ -44,12 +44,12 @@ const postReview = async (req, res) => {
 
 const patchReview = async (req, res) => {
     const { id } = req.params;
-    const { user, product, content } = req.body;
+    const { product, content } = req.body;
 
     const review = await reviewModel.findOneAndUpdate(
         { _id: id },
         {
-            user,
+            user: req.auth._id,
             product,
             content,
         },

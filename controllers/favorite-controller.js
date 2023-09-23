@@ -30,10 +30,10 @@ const getFavoriteById = async (req, res) => {
 };
 
 const postFavorite = async (req, res) => {
-    const { user, product } = req.body;
+    const { product } = req.body;
 
     const favorite = await favoriteModel.create({
-        user,
+        user: req.auth._id,
         product,
     });
 
@@ -42,12 +42,12 @@ const postFavorite = async (req, res) => {
 
 const patchFavorite = async (req, res) => {
     const { id } = req.params;
-    const { user, product } = req.body;
+    const { product } = req.body;
 
     const favorite = await favoriteModel.findOneAndUpdate(
         { _id: id },
         {
-            user,
+            user: req.auth._id,
             product,
         },
         { new: true }
