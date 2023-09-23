@@ -30,8 +30,10 @@ const userSchema = new Schema(
         },
         location: {
             address: String,
-            city: String,
-            zipCode: Number,
+            city: {
+                type: Schema.Types.ObjectId,
+                ref: "City",
+            },
         },
         role: {
             type: Number,
