@@ -32,6 +32,8 @@ const Menu = (props) => {
                             Home
                         </Link>
                     </li>
+                </ul>
+                <ul className="navbar-nav ml-auto nav-flex-icons">
                     <li
                         className={`nav-item ${isActive(
                             props.history,
@@ -51,43 +53,6 @@ const Menu = (props) => {
                         <Link className="nav-link" to="/register">
                             Register
                         </Link>
-                    </li>
-                </ul>
-                <ul className="navbar-nav ml-auto nav-flex-icons">
-                    <li className="nav-item">
-                        <Link className="nav-link waves-effect waves-light">
-                            <i className="fab fa-twitter"></i>
-                        </Link>
-                    </li>
-                    <li className="nav-item">
-                        <Link className="nav-link waves-effect waves-light">
-                            <i className="fab fa-google-plus-g"></i>
-                        </Link>
-                    </li>
-                    <li className="nav-item dropdown">
-                        <Link
-                            className="nav-link dropdown-toggle"
-                            id="navbarDropdownMenuLink-333"
-                            data-toggle="dropdown"
-                            aria-haspopup="true"
-                            aria-expanded="false"
-                        >
-                            <i className="fas fa-user"></i>
-                        </Link>
-                        <div
-                            className="dropdown-menu dropdown-menu-right dropdown-default"
-                            aria-labelledby="navbarDropdownMenuLink-333"
-                        >
-                            <Link className="dropdown-item" to="#">
-                                Action
-                            </Link>
-                            <Link className="dropdown-item" to="#">
-                                Another action
-                            </Link>
-                            <Link className="dropdown-item" to="#">
-                                Something else here
-                            </Link>
-                        </div>
                     </li>
                 </ul>
             </div>
