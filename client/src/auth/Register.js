@@ -9,7 +9,7 @@ const Register = () => {
                 <div className="row">
                     <div className="col-sm">
                         <form className="text-center p-2 mt-3" action="#!">
-                            <p className="h4 mb-4">Sign up</p>
+                            <p className="h4 mb-4">Register</p>
                             <div className="form-row mb-4">
                                 <div className="col">
                                     {/* First name */}
@@ -37,6 +37,36 @@ const Register = () => {
                                 className="form-control mb-4"
                                 placeholder="E-mail"
                             />
+                            {/* Location */}
+                            <div className="form-row mb-4">
+                                <div className="col">
+                                    {/* Address */}
+                                    <input
+                                        type="text"
+                                        id="defaultRegisterFormAddress"
+                                        className="form-control"
+                                        placeholder="Address"
+                                    />
+                                </div>
+                                <div className="col">
+                                    {/* City */}
+                                    <input
+                                        type="text"
+                                        id="defaultRegisterFormCity"
+                                        className="form-control"
+                                        placeholder="City"
+                                    />
+                                </div>
+                                <div className="col">
+                                    {/* Zip code */}
+                                    <input
+                                        type="number"
+                                        id="defaultRegisterFormZipCode"
+                                        className="form-control"
+                                        placeholder="Zip code"
+                                    />
+                                </div>
+                            </div>
                             {/* Password */}
                             <input
                                 type="password"
@@ -51,63 +81,17 @@ const Register = () => {
                             >
                                 At least 8 characters and 1 digit
                             </small>
-                            {/* Phone number */}
-                            <input
-                                type="text"
-                                id="defaultRegisterPhonePassword"
-                                className="form-control"
-                                placeholder="Phone number"
-                                aria-describedby="defaultRegisterFormPhoneHelpBlock"
-                            />
-                            <small
-                                id="defaultRegisterFormPhoneHelpBlock"
-                                className="form-text text-muted mb-4"
-                            >
-                                Optional - for two step authentication
-                            </small>
-                            {/* Newsletter */}
-                            <div className="custom-control custom-checkbox">
-                                <input
-                                    type="checkbox"
-                                    className="custom-control-input"
-                                    id="defaultRegisterFormNewsletter"
-                                />
-                                <label
-                                    className="custom-control-label"
-                                    htmlFor="defaultRegisterFormNewsletter"
-                                >
-                                    Subscribe to our newsletter
-                                </label>
-                            </div>
-                            {/* Sign up button */}
+                            {/* Register button */}
                             <button
-                                className="btn btn-info my-4 btn-block"
+                                className="btn btn-default my-4 btn-block"
                                 type="submit"
                             >
-                                Sign in
+                                Register
                             </button>
-                            {/* Social register */}
-                            <p>or sign up with:</p>
-                            <Link to="#" className="mx-2" role="button">
-                                <i className="fab fa-facebook-f light-blue-text" />
-                            </Link>
-                            <Link to="#" className="mx-2" role="button">
-                                <i className="fab fa-twitter light-blue-text" />
-                            </Link>
-                            <Link to="#" className="mx-2" role="button">
-                                <i className="fab fa-linkedin-in light-blue-text" />
-                            </Link>
-                            <Link to="#" className="mx-2" role="button">
-                                <i className="fab fa-github light-blue-text" />
-                            </Link>
-                            <hr />
-                            {/* Terms of service */}
+                            {/* Login */}
                             <p>
-                                By clicking
-                                <em>Sign up</em> you agree to our
-                                <Link to="" target="_blank">
-                                    terms of service
-                                </Link>
+                                Already a member?
+                                <Link to="/login"> Login</Link>
                             </p>
                         </form>
                     </div>
