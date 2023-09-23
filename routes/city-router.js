@@ -24,12 +24,6 @@ router.post(
     catchAsyncErr(cityController.postCity)
 );
 
-router.post(
-    "/search",
-    requireLogin,
-    catchAsyncErr(cityController.searchCities)
-);
-
 router.patch(
     "/:id",
     requireLogin,
