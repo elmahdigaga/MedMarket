@@ -8,6 +8,6 @@ const citySchema = new Schema({
     },
 });
 
-const City = mongoose.model("City", categorySchema);
+const City = mongoose.model("City", citySchema);
 
 module.exports = City;

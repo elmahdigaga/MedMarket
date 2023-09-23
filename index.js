@@ -9,9 +9,12 @@ require("dotenv").config();
 const { connectDatabase } = require("./config/database");
 const { errorHandler } = require("./middlewares/error-handler");
 const usersRouter = require("./routes/user-router");
+const cityRouter = require("./routes/city-router");
 const authRouter = require("./routes/auth-router");
 const categoryRouter = require("./routes/category-router");
 const productRouter = require("./routes/product-router");
+const favoriteRouter = require("./routes/favorite-route");
+const reviewRouter = require("./routes/review-router");
 
 // Config
 const app = express();
@@ -35,9 +38,12 @@ app.use(
 
 // Routes
 app.use("/api/users", usersRouter);
+app.use("/api/city", cityRouter);
 app.use("/api/categories", categoryRouter);
 app.use("/api/products", productRouter);
 app.use("/api", authRouter);
+app.use("/api/favorite", favoriteRouter);
+app.use("/api/review", reviewRouter);
 
 // Error handling middleware
 app.use(errorHandler);
