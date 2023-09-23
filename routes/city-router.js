@@ -7,14 +7,9 @@ const { requireLogin, isAdmin } = require("../middlewares/auth");
 
 const router = express.Router();
 
-router.get("/", requireLogin, catchAsyncErr(cityController.getCities));
+router.get("/", catchAsyncErr(cityController.getCities));
 
-router.get(
-    "/:id",
-    requireLogin,
-    idValidator,
-    catchAsyncErr(cityController.getCityById)
-);
+router.get("/:id", idValidator, catchAsyncErr(cityController.getCityById));
 
 router.post(
     "/",
