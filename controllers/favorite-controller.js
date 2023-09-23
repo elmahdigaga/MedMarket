@@ -1,7 +1,9 @@
 const favoriteModel = require("../models/favorite-model");
 
-const getFavorites = async (req, res) => {
-    const favorites = await favoriteModel.find();
+const getFavoritesByUserId = async (req, res) => {
+    const favorites = await favoriteModel
+        .find({ user: req.auth._id })
+        .populate("product");
 
     if (favorites.length === 0) {
         return res.status(404).json({ error: "No favorites found" });
@@ -13,7 +15,12 @@ const getFavorites = async (req, res) => {
 const getFavoriteById = async (req, res) => {
     const { id } = req.params;
 
-    const favorite = await favoriteModel.findOne({ _id: id });
+    const favorite = await favoriteModel
+        .findOne({
+            _id: id,
+            user: req.auth._id,
+        })
+        .populate("product");
 
     if (!favorite) {
         return res.status(404).json({ error: "Favorite not found" });
@@ -58,7 +65,7 @@ const deleteFavorite = async (req, res) => {
 };
 
 module.exports = {
-    getFavorites,
+    getFavoritesByUserId,
     getFavoriteById,
     postFavorite,
     patchFavorite,

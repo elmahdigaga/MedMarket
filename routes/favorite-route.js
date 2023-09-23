@@ -9,10 +9,15 @@ const { requireLogin } = require("../middlewares/auth");
 
 const router = express.Router();
 
-router.get("/", catchAsyncErr(favoriteController.getFavorites));
+router.get(
+    "/",
+    requireLogin,
+    catchAsyncErr(favoriteController.getFavoritesByUserId)
+);
 
 router.get(
     "/:id",
+    requireLogin,
     idValidator,
     catchAsyncErr(favoriteController.getFavoriteById)
 );
