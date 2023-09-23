@@ -1,0 +1,49 @@
+const express = require("express");
+const orderController = require("../controllers/order-controller");
+const { catchAsyncErr } = require("../utils/catch-async-err");
+const { idValidator } = require("../middlewares/validators/id-validator");
+const { orderValidator } = require("../middlewares/validators/order-validator");
+const { requireLogin, isAdmin } = require("../middlewares/auth");
+
+const router = express.Router();
+
+router.get(
+    "/",
+    requireLogin,
+    isAdmin,
+    catchAsyncErr(orderController.getOrders)
+);
+
+router.get("/", requireLogin, catchAsyncErr(orderController.getOrderByUserId));
+
+router.get(
+    "/:id",
+    requireLogin,
+    isAdmin,
+    idValidator,
+    catchAsyncErr(orderController.getOrderById)
+);
+
+router.post(
+    "/",
+    requireLogin,
+    orderValidator,
+    catchAsyncErr(orderController.postOrder)
+);
+
+router.patch(
+    "/:id",
+    requireLogin,
+    idValidator,
+    orderValidator,
+    catchAsyncErr(orderController.patchOrder)
+);
+
+router.delete(
+    "/:id",
+    requireLogin,
+    idValidator,
+    catchAsyncErr(orderController.deleteOrder)
+);
+
+module.exports = router;

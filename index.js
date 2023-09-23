@@ -15,6 +15,7 @@ const categoryRouter = require("./routes/category-router");
 const productRouter = require("./routes/product-router");
 const favoriteRouter = require("./routes/favorite-route");
 const reviewRouter = require("./routes/review-router");
+const orderRouter = require("./routes/order-router");
 
 // Config
 const app = express();
@@ -42,8 +43,9 @@ app.use("/api/city", cityRouter);
 app.use("/api/categories", categoryRouter);
 app.use("/api/products", productRouter);
 app.use("/api", authRouter);
-app.use("/api/favorite", favoriteRouter);
-app.use("/api/review", reviewRouter);
+app.use("/api/favorites", favoriteRouter);
+app.use("/api/reviews", reviewRouter);
+app.use("/api/orders", orderRouter);
 
 // Error handling middleware
 app.use(errorHandler);
