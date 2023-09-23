@@ -6,8 +6,7 @@ const userSchema = Joi.object({
     email: Joi.string().email().required().escapeHTML(),
     location: {
         address: Joi.string().min(3).required().escapeHTML(),
-        city: Joi.string().min(3).required().escapeHTML(),
-        zipCode: Joi.number().required(),
+        city: Joi.required(),
     },
     password: Joi.string().min(8).required().escapeHTML(),
 });
