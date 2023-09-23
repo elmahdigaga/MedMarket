@@ -9,25 +9,22 @@ const { requireLogin, isAdmin } = require("../middlewares/auth");
 
 const router = express.Router();
 
-router.get("/", requireLogin, catchAsyncErr(productController.getProducts));
+router.get("/", catchAsyncErr(productController.getProducts));
 
 router.get(
     "/:id",
-    requireLogin,
     idValidator,
     catchAsyncErr(productController.getProductById)
 );
 
 router.get(
     "/related/:id",
-    requireLogin,
     idValidator,
     catchAsyncErr(productController.getRelatedProducts)
 );
 
 router.get(
     "/image/:id",
-    requireLogin,
     idValidator,
     catchAsyncErr(productController.getProductImage)
 );
