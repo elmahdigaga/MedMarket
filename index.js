@@ -39,7 +39,7 @@ app.use(
 
 // Routes
 app.use("/api/users", usersRouter);
-app.use("/api/city", cityRouter);
+app.use("/api/cities", cityRouter);
 app.use("/api/categories", categoryRouter);
 app.use("/api/products", productRouter);
 app.use("/api", authRouter);
