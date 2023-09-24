@@ -14,7 +14,7 @@ const orderSchema = new Schema(
         status: {
             type: String,
             required: true,
-            default: "Shipped",
+            default: "Shipped", // Shipped, Complete, Cancelled
         },
     },
     { timestamps: true }
