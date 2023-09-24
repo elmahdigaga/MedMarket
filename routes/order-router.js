@@ -34,6 +34,7 @@ router.post(
 router.patch(
     "/:id",
     requireLogin,
+    isAdmin,
     idValidator,
     orderValidator,
     catchAsyncErr(orderController.patchOrder)
@@ -42,6 +43,7 @@ router.patch(
 router.delete(
     "/:id",
     requireLogin,
+    isAdmin,
     idValidator,
     catchAsyncErr(orderController.deleteOrder)
 );
