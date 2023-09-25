@@ -17,6 +17,7 @@ const cityRouter = require("./routes/city-router");
 const favoriteRouter = require("./routes/favorite-route");
 const orderRouter = require("./routes/order-router");
 const orderItemRouter = require("./routes/order-item-router");
+const cartRouter = require("./routes/cart-router");
 
 // Config
 const app = express();
@@ -47,6 +48,7 @@ app.use("/api/favorites", favoriteRouter);
 app.use("/api/reviews", reviewRouter);
 app.use("/api/orders", orderRouter);
 app.use("/api/order-items", orderItemRouter);
+app.use("/api/carts", cartRouter);
 app.use("/api", authRouter);
 
 // Error handling middleware
