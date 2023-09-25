@@ -8,14 +8,15 @@ require("dotenv").config();
 // Local Modules
 const { connectDatabase } = require("./config/database");
 const { errorHandler } = require("./middlewares/error-handler");
-const usersRouter = require("./routes/user-router");
-const cityRouter = require("./routes/city-router");
 const authRouter = require("./routes/auth-router");
-const categoryRouter = require("./routes/category-router");
+const usersRouter = require("./routes/user-router");
 const productRouter = require("./routes/product-router");
-const favoriteRouter = require("./routes/favorite-route");
+const categoryRouter = require("./routes/category-router");
 const reviewRouter = require("./routes/review-router");
+const cityRouter = require("./routes/city-router");
+const favoriteRouter = require("./routes/favorite-route");
 const orderRouter = require("./routes/order-router");
+const orderItemRouter = require("./routes/order-item-router");
 
 // Config
 const app = express();
@@ -42,10 +43,11 @@ app.use("/api/users", usersRouter);
 app.use("/api/cities", cityRouter);
 app.use("/api/categories", categoryRouter);
 app.use("/api/products", productRouter);
-app.use("/api", authRouter);
 app.use("/api/favorites", favoriteRouter);
 app.use("/api/reviews", reviewRouter);
 app.use("/api/orders", orderRouter);
+app.use("/api/order-items", orderItemRouter);
+app.use("/api", authRouter);
 
 // Error handling middleware
 app.use(errorHandler);
