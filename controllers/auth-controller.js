@@ -19,7 +19,12 @@ const login = async (req, res) => {
         process.env.JWT_SECRET
     );
 
-    res.cookie("token", token, { expire: new Date() + 86400000 });
+    res.cookie("token", token, {
+        expire: new Date() + 86400000,
+        sameSite: "none",
+        httpOnly: "true",
+        secure: "true",
+    });
 
     const { _id, firstName, lastName, location, role } = user;
     res.status(200).json({
