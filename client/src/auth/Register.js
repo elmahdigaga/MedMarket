@@ -128,6 +128,18 @@ const Register = () => {
                                     >
                                         Register
                                     </button>
+                                    <div className="divider">
+                                        <span className="bg-light px-4 position-absolute left-50pct top-50pct transform3dxy-n50">
+                                            Already have an account
+                                        </span>
+                                    </div>
+                                    <a
+                                        to="#"
+                                        className="btn btn-primary-scale-2 btn-modern w-100 text-transform-none rounded-0 font-weight-bold align-items-center d-inline-flex justify-content-center text-3 py-3"
+                                        data-loading-text="Loading..."
+                                    >
+                                        Login
+                                    </a>
                                 </div>
                             </div>
                         </form>

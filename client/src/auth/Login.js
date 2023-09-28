@@ -52,7 +52,7 @@ const Login = () => {
                                             type="checkbox"
                                             className="custom-control-input"
                                             id="rememberme"
-                                        />
+                                        />{" "}
                                         <label
                                             className="form-label custom-control-label cur-pointer text-2"
                                             htmlFor="rememberme"
@@ -81,7 +81,7 @@ const Login = () => {
                                     </button>
                                     <div className="divider">
                                         <span className="bg-light px-4 position-absolute left-50pct top-50pct transform3dxy-n50">
-                                            or
+                                            New ?
                                         </span>
                                     </div>
                                     <a
