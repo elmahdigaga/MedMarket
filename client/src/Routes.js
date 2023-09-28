@@ -1,6 +1,7 @@
 import React from "react";
 import { BrowserRouter, Switch, Route } from "react-router-dom";
 
+import Menu from "./core/Menu";
 import Home from "./core/Home";
 import Login from "./auth/Login";
 import Register from "./auth/Register";
@@ -8,10 +9,11 @@ import Register from "./auth/Register";
 const Routes = () => {
     return (
         <BrowserRouter>
+            <Menu></Menu>
             <Switch>
-                <Route path="/" component={Home} />
-                <Route path="/login" component={Login} />
-                <Route path="/register" component={Register} />
+                <Route path="/" exact component={Home} />
+                <Route path="/login" exact component={Login} />
+                <Route path="/register" exact component={Register} />
             </Switch>
         </BrowserRouter>
     );
