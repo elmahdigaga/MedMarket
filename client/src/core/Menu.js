@@ -118,7 +118,7 @@ const Menu = () => {
                                         <li className="ms-0 ms-xl-4">
                                             <div className="header-extra-info-icon">
                                                 <Link
-                                                    to="#"
+                                                    to="/login"
                                                     className="text-decoration-none text-color-dark text-color-hover-primary text-2"
                                                 >
                                                     <i className="icons icon-user" />
@@ -128,7 +128,7 @@ const Menu = () => {
                                         <li className="me-2 ms-3">
                                             <div className="header-extra-info-icon">
                                                 <Link
-                                                    to="#"
+                                                    to="/register"
                                                     className="text-decoration-none text-color-dark text-color-hover-primary text-2"
                                                 >
                                                     <i className="icons icon-heart" />
