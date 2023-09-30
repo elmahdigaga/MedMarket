@@ -45,21 +45,7 @@ const Register = () => {
                                 <div className="row">
                                     <div className="form-group col">
                                         <label className="form-label text-color-dark text-3">
-                                            Address{" "}
-                                            <span className="text-color-danger">
-                                                *
-                                            </span>
-                                        </label>
-                                        <input
-                                            type="text"
-                                            defaultValue=""
-                                            className="form-control form-control-lg text-4"
-                                            required=""
-                                        />
-                                    </div>
-                                    <div className="form-group col">
-                                        <label className="form-label text-color-dark text-3">
-                                            City{" "}
+                                            Email{" "}
                                             <span className="text-color-danger">
                                                 *
                                             </span>
@@ -75,7 +61,21 @@ const Register = () => {
                                 <div className="row">
                                     <div className="form-group col">
                                         <label className="form-label text-color-dark text-3">
-                                            Email{" "}
+                                            Address{" "}
+                                            <span className="text-color-danger">
+                                                *
+                                            </span>
+                                        </label>
+                                        <input
+                                            type="text"
+                                            defaultValue=""
+                                            className="form-control form-control-lg text-4"
+                                            required=""
+                                        />
+                                    </div>
+                                    <div className="form-group col">
+                                        <label className="form-label text-color-dark text-3">
+                                            City{" "}
                                             <span className="text-color-danger">
                                                 *
                                             </span>
@@ -130,6 +130,18 @@ const Register = () => {
                                         >
                                             Register
                                         </button>
+                                        <div className="divider">
+                                            <span className="bg-light px-4 position-absolute left-50pct top-50pct transform3dxy-n50">
+                                                or
+                                            </span>
+                                        </div>
+                                        <Link
+                                            to="/login"
+                                            className="btn btn-primary-scale-2 btn-modern w-100 text-transform-none rounded-0 font-weight-bold align-items-center d-inline-flex justify-content-center text-3 py-3"
+                                            data-loading-text="Loading..."
+                                        >
+                                            Login
+                                        </Link>
                                     </div>
                                 </div>
                             </form>

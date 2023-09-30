@@ -89,7 +89,7 @@ const Login = () => {
                                             </span>
                                         </div>
                                         <Link
-                                            to="#"
+                                            to="/register"
                                             className="btn btn-primary-scale-2 btn-modern w-100 text-transform-none rounded-0 font-weight-bold align-items-center d-inline-flex justify-content-center text-3 py-3"
                                             data-loading-text="Loading..."
                                         >
