@@ -90,7 +90,7 @@
         <link
             id="skinCSS"
             rel="stylesheet"
-            href="%PUBLIC_URL%/css/skins/skin-landing.css"
+            href="%PUBLIC_URL%/css/skins/default.css"
         />
 
         <!-- Theme Custom CSS -->
@@ -99,9 +99,11 @@
         <!-- Head Libs -->
         <script src="%PUBLIC_URL%/vendor/modernizr/modernizr.min.js"></script>
     </head>
-    <body>
+    <body data-plugin-page-transition>
         <noscript>You need to enable JavaScript to run this app.</noscript>
-        <div id="root"></div>
+        <div class="body">
+            <div id="root"></div>
+        </div>
 
         <!-- Vendor -->
         <script src="%PUBLIC_URL%/vendor/plugins/js/plugins.min.js"></script>
