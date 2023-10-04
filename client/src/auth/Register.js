@@ -1,9 +1,12 @@
 import React, { useState, useEffect } from "react";
 import { Link, withRouter } from "react-router-dom";
+import toastr from "toastr";
+import "toastr/build/toastr.min.css";
+import "toastr/build/toastr.min.js";
 
 import { API_URL } from "../config";
 
-const Register = () => {
+const Register = (props) => {
     const [user, setUser] = useState({
         firstName: "",
         lastName: "",
@@ -55,8 +58,17 @@ const Register = () => {
             body: JSON.stringify(user),
         })
             .then((res) => res.json())
-            .then((user) => console.log(user))
-            .catch((error) => console.error(error));
+            .then((data) => {
+                if (data.error) {
+                    toastr.warning(data.error);
+                } else {
+                    toastr.success("User registered succefully");
+                    props.history.push("/login");
+                }
+            })
+            .catch((error) => {
+                toastr.error(error);
+            });
     };
 
     return (
