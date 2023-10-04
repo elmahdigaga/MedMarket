@@ -1,19 +1,53 @@
-import React from "react";
+import React, { useState } from "react";
 import { Link, withRouter } from "react-router-dom";
+import toastr from "toastr";
+import "toastr/build/toastr.min.css";
+import "toastr/build/toastr.min.js";
 
-const Login = () => {
+import { API_URL } from "../config";
+
+const Login = (props) => {
+    const [user, setUser] = useState({
+        email: "",
+        password: "",
+    });
+
+    const handleChange = (event) => {
+        setUser({ ...user, [event.target.id]: event.target.value });
+    };
+
+    const handleSubmit = (event) => {
+        event.preventDefault();
+
+        fetch(`${API_URL}/login`, {
+            method: "POST",
+            headers: {
+                "Accept": "application/json",
+                "Content-Type": "application/json",
+            },
+            body: JSON.stringify(user),
+        })
+            .then((res) => res.json())
+            .then((data) => {
+                if (data.error) {
+                    toastr.warning(data.error);
+                } else {
+                    toastr.success("User logged-in succefully");
+                    props.history.push("/");
+                }
+            })
+            .catch((error) => {
+                toastr.error(error);
+            });
+    };
+
     return (
         <div role="main" className="main shop py-4">
             <div className="container py-4">
                 <div className="row justify-content-center">
                     <div className="col-md-6 col-lg-5 mb-5 mb-lg-0">
                         <h2 className="font-weight-bold text-5 mb-0">Login</h2>
-                        <form
-                            action="/"
-                            id="frmSignIn"
-                            method="post"
-                            className="needs-validation"
-                        >
+                        <form onSubmit={handleSubmit}>
                             <div className="row">
                                 <div className="form-group col">
                                     <label className="form-label text-color-dark text-3">
@@ -23,6 +57,8 @@ const Login = () => {
                                         </span>
                                     </label>
                                     <input
+                                        onChange={handleChange}
+                                        id="email"
                                         type="text"
                                         defaultValue=""
                                         className="form-control form-control-lg text-4"
@@ -39,6 +75,8 @@ const Login = () => {
                                         </span>
                                     </label>
                                     <input
+                                        onChange={handleChange}
+                                        id="password"
                                         type="password"
                                         defaultValue=""
                                         className="form-control form-control-lg text-4"
@@ -46,7 +84,7 @@ const Login = () => {
                                     />
                                 </div>
                             </div>
-                            <div className="row justify-content-between">
+                            {/* <div className="row justify-content-between">
                                 <div className="form-group col-md-auto">
                                     <div className="custom-control custom-checkbox">
                                         <input
@@ -70,7 +108,7 @@ const Login = () => {
                                         Forgot Password?
                                     </Link>
                                 </div>
-                            </div>
+                            </div> */}
                             <div className="row">
                                 <div className="form-group col">
                                     <button
