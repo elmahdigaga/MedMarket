@@ -7,7 +7,7 @@ const getUsers = async (req, res) => {
 
     const users = await userModel
         .find()
-        .populate("city")
+        .populate({ path: "location", populate: "city" })
         .sort([[sortBy, order]])
         .limit(limit);
 
@@ -21,7 +21,7 @@ const getUsers = async (req, res) => {
 const getUserById = async (req, res) => {
     const { id } = req.params;
 
-    const user = await userModel.findOne({ _id: id }).populate("city");
+    const user = await userModel.findOne({ _id: id }).populate({ path: "location", populate: "city" });
 
     if (!user) {
         return res.status(404).json({ error: "User not found" });

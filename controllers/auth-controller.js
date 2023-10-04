@@ -4,7 +4,7 @@ const jwt = require("jsonwebtoken");
 const login = async (req, res) => {
     const { email, password } = req.body;
 
-    const user = await userModel.findOne({ email });
+    const user = await userModel.findOne({ email }).populate({ path: "location", populate: "city" });
 
     if (!user) {
         return res.status(400).json({ error: "No user found with this email" });
