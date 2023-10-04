@@ -46,12 +46,12 @@ async function citiesSeeder() {
 
         await cityModel.deleteMany();
 
-        cities.forEach((city) => {
-            cityModel.create({
-                name: city,
+        for (let i = 0; i < cities.length; ++i) {
+            await cityModel.create({
+                name: cities[i],
             });
             console.log("City seeded successfully");
-        });
+        }
 
         console.log("All Cities seeded successfully");
     } catch (error) {
