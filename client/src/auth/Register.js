@@ -1,7 +1,47 @@
-import React from "react";
+import React, { useState } from "react";
 import { Link, withRouter } from "react-router-dom";
 
+import { API_URL } from "../config";
+
 const Register = () => {
+    const [user, setUser] = useState({
+        firstName: "",
+        lastName: "",
+        location: {
+            address: "",
+            city: "",
+        },
+        email: "",
+        password: "",
+    });
+
+
+
+    const handleChange = (event) => {
+        if (event.target.id === "address") {
+            user.location = { address: event.target.value, city: user.location.city };
+        } else if (event.target.id === "city") {
+            user.location = { address: user.location.address, city: event.target.value };
+        }
+        setUser({ ...user, [event.target.id]: event.target.value });
+    };
+
+    const handleSubmit = (event) => {
+        event.preventDefault();
+
+        fetch(`${API_URL}/register`, {
+            method: "POST",
+            headers: {
+                "Accept": "application/json",
+                "Content-Type": "application/json",
+            },
+            body: JSON.stringify(user),
+        })
+            .then((res) => res.json())
+            .then((user) => console.log(user))
+            .catch((error) => console.error(error ));
+    };
+
     return (
         <div role="main" className="main shop py-4">
             <div className="container py-4">
@@ -10,7 +50,7 @@ const Register = () => {
                         <h2 className="font-weight-bold text-5 mb-0">
                             Register
                         </h2>
-                        <form action="/" id="frmSignUp" method="post">
+                        <form onSubmit={handleSubmit}>
                             <div className="row">
                                 <div className="form-group col">
                                     <label className="form-label text-color-dark text-3">
@@ -20,6 +60,8 @@ const Register = () => {
                                         </span>
                                     </label>
                                     <input
+                                        onChange={handleChange}
+                                        id="firstName"
                                         type="text"
                                         defaultValue=""
                                         className="form-control form-control-lg text-4"
@@ -34,6 +76,8 @@ const Register = () => {
                                         </span>
                                     </label>
                                     <input
+                                        onChange={handleChange}
+                                        id="lastName"
                                         type="text"
                                         defaultValue=""
                                         className="form-control form-control-lg text-4"
@@ -50,6 +94,8 @@ const Register = () => {
                                         </span>
                                     </label>
                                     <input
+                                        onChange={handleChange}
+                                        id="email"
                                         type="text"
                                         defaultValue=""
                                         className="form-control form-control-lg text-4"
@@ -66,6 +112,8 @@ const Register = () => {
                                         </span>
                                     </label>
                                     <input
+                                        onChange={handleChange}
+                                        id="address"
                                         type="text"
                                         defaultValue=""
                                         className="form-control form-control-lg text-4"
@@ -80,6 +128,8 @@ const Register = () => {
                                         </span>
                                     </label>
                                     <input
+                                        onChange={handleChange}
+                                        id="city"
                                         type="text"
                                         defaultValue=""
                                         className="form-control form-control-lg text-4"
@@ -96,6 +146,8 @@ const Register = () => {
                                         </span>
                                     </label>
                                     <input
+                                        onChange={handleChange}
+                                        id="password"
                                         type="password"
                                         defaultValue=""
                                         className="form-control form-control-lg text-4"

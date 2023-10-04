@@ -24,7 +24,7 @@ const registerSchema = Joi.object({
     email: Joi.string().email().required().escapeHTML(),
     location: {
         address: Joi.string().min(3).required().escapeHTML(),
-        city: Joi.required(),
+        city: Joi.string().required(),
     },
     password: Joi.string().min(8).required().escapeHTML(),
 });

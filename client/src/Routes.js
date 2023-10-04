@@ -9,7 +9,7 @@ import Register from "./auth/Register";
 const Routes = () => {
     return (
         <BrowserRouter>
-            <Menu />
+            {/* <Menu /> */}
             <Switch>
                 <Route path="/" exact component={Home} />
                 <Route path="/login" exact component={Login} />
