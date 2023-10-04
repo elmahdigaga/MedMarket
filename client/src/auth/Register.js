@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { Link, withRouter } from "react-router-dom";
 
 import { API_URL } from "../config";
@@ -9,19 +9,36 @@ const Register = () => {
         lastName: "",
         location: {
             address: "",
-            city: "",
+            city: null,
         },
         email: "",
         password: "",
     });
 
+    const [cities, setCities] = useState([]);
+    const [selectedCity, setSelectedCity] = useState("");
 
+    useEffect(() => {
+        fetch(`${API_URL}/cities`)
+            .then((res) => res.json())
+            .then((data) => {
+                setCities(data.cities);
+            })
+            .catch((error) => console.error(error));
+    }, []);
 
     const handleChange = (event) => {
         if (event.target.id === "address") {
-            user.location = { address: event.target.value, city: user.location.city };
+            user.location = {
+                address: event.target.value,
+                city: user.location.city,
+            };
         } else if (event.target.id === "city") {
-            user.location = { address: user.location.address, city: event.target.value };
+            user.location = {
+                address: user.location.address,
+                city: event.target.value,
+            };
+            setSelectedCity(event.target.value);
         }
         setUser({ ...user, [event.target.id]: event.target.value });
     };
@@ -39,7 +56,7 @@ const Register = () => {
         })
             .then((res) => res.json())
             .then((user) => console.log(user))
-            .catch((error) => console.error(error ));
+            .catch((error) => console.error(error));
     };
 
     return (
@@ -127,14 +144,23 @@ const Register = () => {
                                             *
                                         </span>
                                     </label>
-                                    <input
+                                    <select
                                         onChange={handleChange}
                                         id="city"
-                                        type="text"
-                                        defaultValue=""
                                         className="form-control form-control-lg text-4"
                                         required=""
-                                    />
+                                        value={selectedCity}
+                                    >
+                                        <option value="">Select a city</option>
+                                        {cities.map((city) => (
+                                            <option
+                                                key={city._id}
+                                                value={city._id}
+                                            >
+                                                {city.name}
+                                            </option>
+                                        ))}
+                                    </select>
                                 </div>
                             </div>
                             <div className="row">
