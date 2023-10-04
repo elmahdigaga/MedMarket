@@ -46,15 +46,14 @@ async function citiesSeeder() {
 
         await cityModel.deleteMany();
 
-        cities.array.forEach(async (city) => {
-            await cityModel.create({
-                name: city.name,
+        cities.forEach((city) => {
+            cityModel.create({
+                name: city,
             });
-
             console.log("City seeded successfully");
         });
 
-        console.log(`All Cities seeded successfully`);
+        console.log("All Cities seeded successfully");
     } catch (error) {
         console.error("Cities bulk Seeding error:", error);
     } finally {

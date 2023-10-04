@@ -6,7 +6,8 @@
     "scripts": {
         "dev": "nodemon .",
         "categorySeeder": "node ./seeds/category-seeder",
-        "productSeeder": "node ./seeds/product-seeder"
+        "productSeeder": "node ./seeds/product-seeder",
+        "citySeeder": "node ./seeds/city-seeder"
     },
     "repository": {
         "type": "git",
