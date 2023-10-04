@@ -7,12 +7,12 @@ import "toastr/build/toastr.min.js";
 import { API_URL } from "../config";
 
 const Menu = (props) => {
+    const jwt_token = JSON.parse(localStorage.getItem("jwt_token"));
+
     const logout = () => {
         fetch(`${API_URL}/logout`, {
             headers: {
-                Authorization: `Bearer ${
-                    JSON.parse(localStorage.getItem("jwt_token")).token
-                }`,
+                Authorization: `Bearer ${jwt_token.token}`,
             },
         })
             .then(() => {
@@ -23,6 +23,13 @@ const Menu = (props) => {
             .catch((error) => {
                 toastr.error(error);
             });
+    };
+
+    const isAuth = () => {
+        if (jwt_token) {
+            return jwt_token;
+        }
+        return false;
     };
 
     return (
@@ -140,48 +147,54 @@ const Menu = (props) => {
                                     </ul>
                                     <div className="d-flex col-auto col-lg-2 pe-0 ps-0 ps-xl-3">
                                         <ul className="header-extra-info">
-                                            <li className="ms-0 ms-xl-4">
-                                                <div className="header-extra-info-icon">
-                                                    <Link
-                                                        to="/login"
-                                                        className="text-decoration-none text-color-dark text-color-hover-primary text-2"
-                                                    >
-                                                        <i className="fa-solid fa-right-to-bracket"></i>
-                                                    </Link>
-                                                </div>
-                                            </li>
-                                            <li className="ms-0 ms-xl-4">
-                                                <div className="header-extra-info-icon">
-                                                    <span
-                                                        onClick={logout}
-                                                        className="text-decoration-none text-color-dark text-color-hover-primary text-2"
-                                                    >
-                                                        <i className="fa-solid fa-right-from-bracket"></i>
-                                                    </span>
-                                                </div>
-                                            </li>
-                                            {/* <li className="ms-0 ms-xl-4">
-                                                <div className="header-extra-info-icon">
-                                                    <Link
-                                                        to="/"
-                                                        className="text-decoration-none text-color-dark text-color-hover-primary text-2"
-                                                    >
-                                                        <i className="icons icon-user" />
-                                                    </Link>
-                                                </div>
-                                            </li>
-                                            <li className="me-2 ms-3">
-                                                <div className="header-extra-info-icon">
-                                                    <Link
-                                                        to="/"
-                                                        className="text-decoration-none text-color-dark text-color-hover-primary text-2"
-                                                    >
-                                                        <i className="icons icon-heart" />
-                                                    </Link>
-                                                </div>
-                                            </li> */}
+                                            {!isAuth() && (
+                                                <li className="ms-0 ms-xl-4">
+                                                    <div className="header-extra-info-icon">
+                                                        <Link
+                                                            to="/login"
+                                                            className="text-decoration-none text-color-dark text-color-hover-primary text-2"
+                                                        >
+                                                            <i className="icons icon-login"></i>
+                                                        </Link>
+                                                    </div>
+                                                </li>
+                                            )}
+                                            {isAuth() && (
+                                                <>
+                                                    <li className="ms-0 ms-xl-4">
+                                                        <div className="header-extra-info-icon">
+                                                            <Link
+                                                                to="/"
+                                                                className="text-decoration-none text-color-dark text-color-hover-primary text-2"
+                                                            >
+                                                                <i className="icons icon-user" />
+                                                            </Link>
+                                                        </div>
+                                                    </li>
+                                                    <li className="me-2 ms-3">
+                                                        <div className="header-extra-info-icon">
+                                                            <Link
+                                                                to="/"
+                                                                className="text-decoration-none text-color-dark text-color-hover-primary text-2"
+                                                            >
+                                                                <i className="icons icon-heart" />
+                                                            </Link>
+                                                        </div>
+                                                    </li>
+                                                    <li className="ms-0 ms-xl-4">
+                                                        <div className="header-extra-info-icon">
+                                                            <span
+                                                                onClick={logout}
+                                                                className="text-decoration-none text-color-dark text-color-hover-primary text-2"
+                                                            >
+                                                                <i className="icons icon-logout"></i>
+                                                            </span>
+                                                        </div>
+                                                    </li>
+                                                </>
+                                            )}
                                         </ul>
-                                        <div className="header-nav-features ps-0 ms-1">
+                                        {/* <div className="header-nav-features ps-0 ms-1">
                                             <div className="header-nav-feature header-nav-features-cart header-nav-features-cart-big d-inline-flex top-2 ms-2">
                                                 <Link
                                                     to="#"
@@ -265,7 +278,7 @@ const Menu = (props) => {
                                                     </div>
                                                 </div>
                                             </div>
-                                        </div>
+                                        </div> */}
                                     </div>
                                 </div>
                             </div>
