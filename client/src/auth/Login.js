@@ -33,6 +33,7 @@ const Login = (props) => {
                     toastr.warning(data.error);
                 } else {
                     toastr.success("User logged-in succefully");
+                    localStorage.setItem("jwt_token", JSON.stringify(data));
                     props.history.push("/");
                 }
             })
