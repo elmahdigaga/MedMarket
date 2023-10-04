@@ -1,7 +1,30 @@
 import React from "react";
 import { Link, withRouter } from "react-router-dom";
+import toastr from "toastr";
+import "toastr/build/toastr.min.css";
+import "toastr/build/toastr.min.js";
 
-const Menu = () => {
+import { API_URL } from "../config";
+
+const Menu = (props) => {
+    const logout = () => {
+        fetch(`${API_URL}/logout`, {
+            headers: {
+                Authorization: `Bearer ${
+                    JSON.parse(localStorage.getItem("jwt_token")).token
+                }`,
+            },
+        })
+            .then(() => {
+                toastr.success("User logged-out succefully");
+                localStorage.removeItem("jwt_token");
+                props.history.push("/");
+            })
+            .catch((error) => {
+                toastr.error(error);
+            });
+    };
+
     return (
         <>
             <header
@@ -16,7 +39,7 @@ const Menu = () => {
                                     <div className="header-logo z-index-2 col-lg-2 px-0">
                                         <Link to="/">
                                             <img
-                                                alt="Porto"
+                                                alt="MedMarket"
                                                 width={100}
                                                 height={48}
                                                 data-sticky-width={82}
@@ -123,6 +146,26 @@ const Menu = () => {
                                                         to="/login"
                                                         className="text-decoration-none text-color-dark text-color-hover-primary text-2"
                                                     >
+                                                        <i className="fa-solid fa-right-to-bracket"></i>
+                                                    </Link>
+                                                </div>
+                                            </li>
+                                            <li className="ms-0 ms-xl-4">
+                                                <div className="header-extra-info-icon">
+                                                    <span
+                                                        onClick={logout}
+                                                        className="text-decoration-none text-color-dark text-color-hover-primary text-2"
+                                                    >
+                                                        <i className="fa-solid fa-right-from-bracket"></i>
+                                                    </span>
+                                                </div>
+                                            </li>
+                                            {/* <li className="ms-0 ms-xl-4">
+                                                <div className="header-extra-info-icon">
+                                                    <Link
+                                                        to="/"
+                                                        className="text-decoration-none text-color-dark text-color-hover-primary text-2"
+                                                    >
                                                         <i className="icons icon-user" />
                                                     </Link>
                                                 </div>
@@ -130,13 +173,13 @@ const Menu = () => {
                                             <li className="me-2 ms-3">
                                                 <div className="header-extra-info-icon">
                                                     <Link
-                                                        to="/register"
+                                                        to="/"
                                                         className="text-decoration-none text-color-dark text-color-hover-primary text-2"
                                                     >
                                                         <i className="icons icon-heart" />
                                                     </Link>
                                                 </div>
-                                            </li>
+                                            </li> */}
                                         </ul>
                                         <div className="header-nav-features ps-0 ms-1">
                                             <div className="header-nav-feature header-nav-features-cart header-nav-features-cart-big d-inline-flex top-2 ms-2">
