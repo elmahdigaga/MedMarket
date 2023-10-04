@@ -12,7 +12,7 @@ function login(req, res, next) {
         password,
     });
     if (error) {
-        return res.status(400).json({ error: `login ${error.message}` });
+        return res.status(400).json({ error: error.message });
     }
 
     next();
@@ -39,7 +39,7 @@ function register(req, res, next) {
         password,
     });
     if (error) {
-        return res.status(400).json({ error: `register ${error.message}` });
+        return res.status(400).json({ error: error.message });
     }
 
     next();
