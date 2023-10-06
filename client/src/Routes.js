@@ -5,6 +5,7 @@ import Menu from "./core/Menu";
 import Home from "./core/Home";
 import Login from "./auth/Login";
 import Register from "./auth/Register";
+import Profile from "./User/Profile";
 
 const Routes = () => {
     return (
@@ -14,6 +15,7 @@ const Routes = () => {
                 <Route path="/" exact component={Home} />
                 <Route path="/login" exact component={Login} />
                 <Route path="/register" exact component={Register} />
+                <Route path="/profile" exact component={Profile} />
             </Switch>
         </BrowserRouter>
     );
