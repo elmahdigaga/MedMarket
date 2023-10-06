@@ -5,7 +5,7 @@ import Menu from "./core/Menu";
 import Home from "./core/Home";
 import Login from "./auth/Login";
 import Register from "./auth/Register";
-import Profile from "./User/Profile";
+import Profile from "./user/Profile";
 
 const Routes = () => {
     return (

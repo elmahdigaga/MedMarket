@@ -164,7 +164,7 @@ const Menu = (props) => {
                                                     <li className="ms-0 ms-xl-4">
                                                         <div className="header-extra-info-icon">
                                                             <Link
-                                                                to="/"
+                                                                to="/profile"
                                                                 className="text-decoration-none text-color-dark text-color-hover-primary text-2"
                                                             >
                                                                 <i className="icons icon-user" />
