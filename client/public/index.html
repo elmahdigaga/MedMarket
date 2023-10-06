@@ -2,102 +2,90 @@
 <html lang="en">
     <head>
         <!-- Basic -->
-        <meta charset="utf-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
-
-        <title>MedMarket</title>
-
-        <meta name="keywords" content="MedMarket eCommerce" />
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <meta
             name="description"
             content="MedMarket is a pharmaceutical e-commerce platform designed for seamless online shopping of medical products."
         />
+        <meta name="keywords" content="MedMarket eCommerce" />
         <meta name="author" content="El Mahdi Gaga" />
-
-        <!-- Favicon -->
         <link
-            rel="shortcut icon"
-            href="%PUBLIC_URL%/img/favicon.ico"
+            rel="icon"
+            href="%PUBLIC_URL%/assets/images/favicon/26.png"
             type="image/x-icon"
         />
         <link
-            rel="apple-touch-icon"
-            href="%PUBLIC_URL%/img/apple-touch-icon.png"
+            rel="shortcut icon"
+            href="%PUBLIC_URL%/assets/images/favicon/26.png"
+            type="image/x-icon"
         />
+        <title>MedMarket</title>
 
-        <!-- Mobile Metas -->
-        <meta
-            name="viewport"
-            content="width=device-width, initial-scale=1, minimum-scale=1.0, shrink-to-fit=no"
-        />
-
-        <!-- Web Fonts  -->
+        <!--Google font-->
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fo nts.gstatic.com" crossorigin />
         <link
-            id="googleFonts"
-            href="https://fonts.googleapis.com/css?family=Poppins:300,400,500,600,700,800%7COpen+Sans:400,700,800&display=swap"
+            href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;500;600;700;800;900&display=swap"
+            rel="stylesheet"
+        />
+        <link
+            href="https://fonts.googleapis.com/css?family=Lato:300,400,700,900"
+            rel="stylesheet"
+        />
+        <link rel="preconnect" href="https://fonts.gstatic.com" />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Yellowtail&display=swap"
+            rel="stylesheet"
+        />
+
+        <!-- Icons -->
+        <link
             rel="stylesheet"
             type="text/css"
+            href="%PUBLIC_URL%/assets/css/vendors/font-awesome.css"
         />
 
-        <!-- Vendor CSS -->
+        <!--Slick slider css-->
         <link
             rel="stylesheet"
-            href="%PUBLIC_URL%/vendor/bootstrap/css/bootstrap.min.css"
+            type="text/css"
+            href="%PUBLIC_URL%/assets/css/vendors/slick.css"
         />
         <link
             rel="stylesheet"
-            href="%PUBLIC_URL%/vendor/fontawesome-free/css/all.min.css"
-        />
-        <link
-            rel="stylesheet"
-            href="%PUBLIC_URL%/vendor/animate/animate.compat.css"
-        />
-        <link
-            rel="stylesheet"
-            href="%PUBLIC_URL%/vendor/simple-line-icons/css/simple-line-icons.min.css"
-        />
-        <link
-            rel="stylesheet"
-            href="%PUBLIC_URL%/vendor/owl.carousel/assets/owl.carousel.min.css"
-        />
-        <link
-            rel="stylesheet"
-            href="%PUBLIC_URL%/vendor/owl.carousel/assets/owl.theme.default.min.css"
-        />
-        <link
-            rel="stylesheet"
-            href="%PUBLIC_URL%/vendor/magnific-popup/magnific-popup.min.css"
-        />
-        <link
-            rel="stylesheet"
-            href="%PUBLIC_URL%/vendor/bootstrap-star-rating/css/star-rating.min.css"
-        />
-        <link
-            rel="stylesheet"
-            href="%PUBLIC_URL%/vendor/bootstrap-star-rating/themes/krajee-fas/theme.min.css"
+            type="text/css"
+            href="%PUBLIC_URL%/assets/css/vendors/slick-theme.css"
         />
 
-        <!-- Theme CSS -->
-        <link rel="stylesheet" href="%PUBLIC_URL%/css/theme.css" />
-        <link rel="stylesheet" href="%PUBLIC_URL%/css/theme-elements.css" />
-        <link rel="stylesheet" href="%PUBLIC_URL%/css/theme-blog.css" />
-        <link rel="stylesheet" href="%PUBLIC_URL%/css/theme-shop.css" />
-
-        <!-- Demo CSS -->
-        <link rel="stylesheet" href="%PUBLIC_URL%/css/demos/demo-landing.css" />
-
-        <!-- Skin CSS -->
+        <!-- Animate icon -->
         <link
-            id="skinCSS"
             rel="stylesheet"
-            href="%PUBLIC_URL%/css/skins/default.css"
+            type="text/css"
+            href="%PUBLIC_URL%/assets/css/vendors/animate.css"
         />
 
-        <!-- Theme Custom CSS -->
-        <link rel="stylesheet" href="%PUBLIC_URL%/css/custom.css" />
+        <!-- Themify icon -->
+        <link
+            rel="stylesheet"
+            type="text/css"
+            href="%PUBLIC_URL%/assets/css/vendors/themify-icons.css"
+        />
 
-        <!-- Head Libs -->
-        <script src="%PUBLIC_URL%/vendor/modernizr/modernizr.min.js"></script>
+        <!-- Bootstrap css -->
+        <link
+            rel="stylesheet"
+            type="text/css"
+            href="%PUBLIC_URL%/assets/css/vendors/bootstrap.css"
+        />
+
+        <!-- Theme css -->
+        <link
+            rel="stylesheet"
+            type="text/css"
+            href="%PUBLIC_URL%/assets/css/style.css"
+        />
     </head>
     <body data-plugin-page-transition>
         <noscript>You need to enable JavaScript to run this app.</noscript>
@@ -105,22 +93,56 @@
             <div id="root"></div>
         </div>
 
-        <!-- Vendor -->
-        <script src="%PUBLIC_URL%/vendor/plugins/js/plugins.min.js"></script>
-        <script src="%PUBLIC_URL%/vendor/bootstrap-star-rating/js/star-rating.min.js"></script>
-        <script src="%PUBLIC_URL%/vendor/bootstrap-star-rating/themes/krajee-fas/theme.min.js"></script>
-        <script src="%PUBLIC_URL%/vendor/jquery.countdown/jquery.countdown.min.js"></script>
+        <!-- latest jquery-->
+        <script src="%PUBLIC_URL%/assets/js/jquery-3.3.1.min.js"></script>
 
-        <!-- Theme Base, Components and Settings -->
-        <script src="%PUBLIC_URL%/js/theme.js"></script>
+        <!-- portfolio js -->
+        <script src="%PUBLIC_URL%/assets/js/isotope.min.js"></script>
+        <script src="%PUBLIC_URL%/assets/js/main.js"></script>
 
-        <!-- Current Page Vendor and Views -->
-        <script src="%PUBLIC_URL%/js/views/view.shop.js"></script>
+        <!-- menu js-->
+        <script src="%PUBLIC_URL%/assets/js/menu.js"></script>
+        <script src="%PUBLIC_URL%/assets/js/sticky-menu.js"></script>
 
-        <!-- Theme Custom -->
-        <script src="%PUBLIC_URL%/js/custom.js"></script>
+        <!-- feather icon js-->
+        <script src="%PUBLIC_URL%/assets/js/feather.min.js"></script>
 
-        <!-- Theme Initialization Files -->
-        <script src="%PUBLIC_URL%/js/theme.init.js"></script>
+        <!-- lazyload js-->
+        <script src="%PUBLIC_URL%/assets/js/lazysizes.min.js"></script>
+
+        <!-- slick js-->
+        <script src="%PUBLIC_URL%/assets/js/slick.js"></script>
+        <script src="%PUBLIC_URL%/assets/js/slick-animation.min.js"></script>
+
+        <!-- Bootstrap js-->
+        <script src="%PUBLIC_URL%/assets/js/bootstrap.bundle.min.js"></script>
+
+        <!-- Bootstrap Notification js-->
+        <script src="%PUBLIC_URL%/assets/js/bootstrap-notify.min.js"></script>
+
+        <!-- Theme js-->
+        <script src="%PUBLIC_URL%/assets/js/theme-setting.js"></script>
+        <script src="%PUBLIC_URL%/assets/js/color-setting.js"></script>
+        <script src="%PUBLIC_URL%/assets/js/script.js"></script>
+        <script src="%PUBLIC_URL%/assets/js/custom-slick-animated.js"></script>
+
+        <script>
+            $(window).on("load", function () {
+                setTimeout(function () {
+                    $("#exampleModal").modal("show");
+                }, 2500);
+            });
+
+            function openSearch() {
+                document.getElementById("search-overlay").style.display =
+                    "block";
+            }
+
+            function closeSearch() {
+                document.getElementById("search-overlay").style.display =
+                    "none";
+            }
+            feather.replace();
+        </script>
     </body>
 </html>
