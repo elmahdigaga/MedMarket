@@ -5,6 +5,7 @@ import "toastr/build/toastr.min.css";
 import "toastr/build/toastr.min.js";
 
 import { API_URL } from "../config";
+import Breadcrumb from "../core/Breadcrumb";
 
 const Login = (props) => {
     const [user, setUser] = useState({
@@ -22,7 +23,7 @@ const Login = (props) => {
         fetch(`${API_URL}/login`, {
             method: "POST",
             headers: {
-                "Accept": "application/json",
+                Accept: "application/json",
                 "Content-Type": "application/json",
             },
             body: JSON.stringify(user),
@@ -43,101 +44,69 @@ const Login = (props) => {
     };
 
     return (
-        <div role="main" className="main shop py-4">
-            <div className="container py-4">
-                <div className="row justify-content-center">
-                    <div className="col-md-6 col-lg-5 mb-5 mb-lg-0">
-                        <h2 className="font-weight-bold text-5 mb-0">Login</h2>
-                        <form onSubmit={handleSubmit}>
-                            <div className="row">
-                                <div className="form-group col">
-                                    <label className="form-label text-color-dark text-3">
-                                        Email address{" "}
-                                        <span className="text-color-danger">
-                                            *
-                                        </span>
-                                    </label>
-                                    <input
-                                        onChange={handleChange}
-                                        id="email"
-                                        type="text"
-                                        defaultValue=""
-                                        className="form-control form-control-lg text-4"
-                                        required=""
-                                    />
-                                </div>
-                            </div>
-                            <div className="row">
-                                <div className="form-group col">
-                                    <label className="form-label text-color-dark text-3">
-                                        Password{" "}
-                                        <span className="text-color-danger">
-                                            *
-                                        </span>
-                                    </label>
-                                    <input
-                                        onChange={handleChange}
-                                        id="password"
-                                        type="password"
-                                        defaultValue=""
-                                        className="form-control form-control-lg text-4"
-                                        required=""
-                                    />
-                                </div>
-                            </div>
-                            {/* <div className="row justify-content-between">
-                                <div className="form-group col-md-auto">
-                                    <div className="custom-control custom-checkbox">
+        <>
+            <Breadcrumb title="Connect" currentPath="Login" />
+
+            <section className="login-page section-b-space">
+                <div className="container">
+                    <div className="row">
+                        <div className="col-lg-6">
+                            <h3>Login</h3>
+                            <div className="theme-card">
+                                <form
+                                    className="theme-form"
+                                    onSubmit={handleSubmit}
+                                >
+                                    <div className="form-group">
+                                        <label htmlFor="email">Email</label>
                                         <input
-                                            type="checkbox"
-                                            className="custom-control-input"
-                                            id="rememberme"
+                                            type="text"
+                                            className="form-control"
+                                            onChange={handleChange}
+                                            id="email"
+                                            placeholder="Email"
+                                            required=""
                                         />
-                                        <label
-                                            className="form-label custom-control-label cur-pointer text-2"
-                                            htmlFor="rememberme"
-                                        >
-                                            Remember Me
-                                        </label>
                                     </div>
-                                </div>
-                                <div className="form-group col-md-auto">
-                                    <Link
-                                        className="text-decoration-none text-color-dark text-color-hover-primary font-weight-semibold text-2"
-                                        to="#"
-                                    >
-                                        Forgot Password?
-                                    </Link>
-                                </div>
-                            </div> */}
-                            <div className="row">
-                                <div className="form-group col">
+                                    <div className="form-group">
+                                        <label htmlFor="review">Password</label>
+                                        <input
+                                            type="password"
+                                            className="form-control"
+                                            onChange={handleChange}
+                                            id="password"
+                                            placeholder="Enter your password"
+                                            required=""
+                                        />
+                                    </div>
                                     <button
                                         type="submit"
-                                        className="btn btn-dark btn-modern w-100 text-uppercase rounded-0 font-weight-bold text-3 py-3"
-                                        data-loading-text="Loading..."
+                                        className="btn btn-solid"
                                     >
                                         Login
                                     </button>
-                                    <div className="divider">
-                                        <span className="bg-light px-4 position-absolute left-50pct top-50pct transform3dxy-n50">
-                                            or
-                                        </span>
-                                    </div>
-                                    <Link
-                                        to="/register"
-                                        className="btn btn-primary-scale-2 btn-modern w-100 text-transform-none rounded-0 font-weight-bold align-items-center d-inline-flex justify-content-center text-3 py-3"
-                                        data-loading-text="Loading..."
-                                    >
-                                        Register
-                                    </Link>
-                                </div>
+                                </form>
                             </div>
-                        </form>
+                        </div>
+                        <div className="col-lg-6 right-login">
+                            <h3>New Customer</h3>
+                            <div className="theme-card authentication-right">
+                                <h6 className="title-font">Create A Account</h6>
+                                <p>
+                                    Sign up for a free account at our store.
+                                    Registration is quick and easy. It allows
+                                    you to be able to order from our shop. To
+                                    start shopping click register.
+                                </p>
+                                <Link to="/register" className="btn btn-solid">
+                                    Register
+                                </Link>
+                            </div>
+                        </div>
                     </div>
                 </div>
-            </div>
-        </div>
+            </section>
+        </>
     );
 };
 
