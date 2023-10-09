@@ -137,7 +137,7 @@ const Register = (props) => {
                                                 required=""
                                             />
                                         </div>
-                                        <div className="col-md-6">
+                                        <div className="col-md-6 select_input">
                                             <label htmlFor="city">City</label>
                                             <select
                                                 onChange={handleChange}
