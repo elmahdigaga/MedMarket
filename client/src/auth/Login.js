@@ -45,7 +45,7 @@ const Login = (props) => {
 
     return (
         <>
-            <Breadcrumb title="Connect" currentPath="Login" />
+            <Breadcrumb title="CONNECT" currentPath="LOGIN" />
 
             <section className="login-page section-b-space">
                 <div className="container">
