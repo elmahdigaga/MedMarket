@@ -6,7 +6,6 @@ const Breadcrumb = (props) => {
 
     return (
         <>
-            {/* breadcrumb start */}
             <div className="breadcrumb-section">
                 <div className="container">
                     <div className="row">
@@ -33,7 +32,6 @@ const Breadcrumb = (props) => {
                     </div>
                 </div>
             </div>
-            {/* breadcrumb End */}
         </>
     );
 };
