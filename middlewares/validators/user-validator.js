@@ -8,7 +8,7 @@ const userSchema = Joi.object({
         address: Joi.string().min(3).required().escapeHTML(),
         city: Joi.required(),
     },
-    password: Joi.string().min(8).required().escapeHTML(),
+    password: Joi.string().min(8).escapeHTML(),
 });
 
 function userValidator(req, res, next) {

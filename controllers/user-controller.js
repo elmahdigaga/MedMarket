@@ -21,7 +21,9 @@ const getUsers = async (req, res) => {
 const getUserById = async (req, res) => {
     const { id } = req.params;
 
-    const user = await userModel.findOne({ _id: id }).populate({ path: "location", populate: "city" });
+    const user = await userModel
+        .findOne({ _id: id })
+        .populate({ path: "location", populate: "city" });
 
     if (!user) {
         return res.status(404).json({ error: "User not found" });
@@ -48,17 +50,14 @@ const patchUser = async (req, res) => {
     const { id } = req.params;
     const { firstName, lastName, email, location, password } = req.body;
 
-    const user = await userModel.findOneAndUpdate(
-        { _id: id },
-        {
-            firstName,
-            lastName,
-            email,
-            location,
-            password,
-        },
-        { new: true }
-    );
+    const userData = { firstName, lastName, email, location };
+    if (password !== undefined && password !== null && password !== "") {
+        userData.password = password;
+    }
+
+    const user = await userModel.findOneAndUpdate({ _id: id }, userData, {
+        new: true,
+    });
 
     res.status(200).json({ user });
 };
