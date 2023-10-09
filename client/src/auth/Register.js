@@ -5,6 +5,7 @@ import "toastr/build/toastr.min.css";
 import "toastr/build/toastr.min.js";
 
 import { API_URL } from "../config";
+import Breadcrumb from "../core/Breadcrumb";
 
 const Register = (props) => {
     const [user, setUser] = useState({
@@ -52,7 +53,7 @@ const Register = (props) => {
         fetch(`${API_URL}/register`, {
             method: "POST",
             headers: {
-                "Accept": "application/json",
+                Accept: "application/json",
                 "Content-Type": "application/json",
             },
             body: JSON.stringify(user),
@@ -72,172 +73,120 @@ const Register = (props) => {
     };
 
     return (
-        <div role="main" className="main shop py-4">
-            <div className="container py-4">
-                <div className="row justify-content-center">
-                    <div className="col-md-6 col-lg-5">
-                        <h2 className="font-weight-bold text-5 mb-0">
-                            Register
-                        </h2>
-                        <form onSubmit={handleSubmit}>
-                            <div className="row">
-                                <div className="form-group col">
-                                    <label className="form-label text-color-dark text-3">
-                                        First name{" "}
-                                        <span className="text-color-danger">
-                                            *
-                                        </span>
-                                    </label>
-                                    <input
-                                        onChange={handleChange}
-                                        id="firstName"
-                                        type="text"
-                                        defaultValue=""
-                                        className="form-control form-control-lg text-4"
-                                        required=""
-                                    />
-                                </div>
-                                <div className="form-group col">
-                                    <label className="form-label text-color-dark text-3">
-                                        Last name{" "}
-                                        <span className="text-color-danger">
-                                            *
-                                        </span>
-                                    </label>
-                                    <input
-                                        onChange={handleChange}
-                                        id="lastName"
-                                        type="text"
-                                        defaultValue=""
-                                        className="form-control form-control-lg text-4"
-                                        required=""
-                                    />
-                                </div>
-                            </div>
-                            <div className="row">
-                                <div className="form-group col">
-                                    <label className="form-label text-color-dark text-3">
-                                        Email{" "}
-                                        <span className="text-color-danger">
-                                            *
-                                        </span>
-                                    </label>
-                                    <input
-                                        onChange={handleChange}
-                                        id="email"
-                                        type="text"
-                                        defaultValue=""
-                                        className="form-control form-control-lg text-4"
-                                        required=""
-                                    />
-                                </div>
-                            </div>
-                            <div className="row">
-                                <div className="form-group col">
-                                    <label className="form-label text-color-dark text-3">
-                                        Address{" "}
-                                        <span className="text-color-danger">
-                                            *
-                                        </span>
-                                    </label>
-                                    <input
-                                        onChange={handleChange}
-                                        id="address"
-                                        type="text"
-                                        defaultValue=""
-                                        className="form-control form-control-lg text-4"
-                                        required=""
-                                    />
-                                </div>
-                                <div className="form-group col">
-                                    <label className="form-label text-color-dark text-3">
-                                        City{" "}
-                                        <span className="text-color-danger">
-                                            *
-                                        </span>
-                                    </label>
-                                    <select
-                                        onChange={handleChange}
-                                        id="city"
-                                        className="form-control form-control-lg text-4"
-                                        required=""
-                                        value={selectedCity}
-                                    >
-                                        <option value="">Select a city</option>
-                                        {cities.map((city) => (
-                                            <option
-                                                key={city._id}
-                                                value={city._id}
+        <>
+            <Breadcrumb title="CREATE ACCOUNT" currentPath="REGISTER" />
+
+            <section className="register-page section-b-space">
+                <div className="container">
+                    <div className="row">
+                        <div className="col-lg-12">
+                            <h3>REGISTER</h3>
+                            <div className="theme-card">
+                                <form
+                                    className="theme-form"
+                                    onSubmit={handleSubmit}
+                                >
+                                    <div className="form-row row">
+                                        <div className="col-md-6">
+                                            <label htmlFor="firstName">
+                                                First Name
+                                            </label>
+                                            <input
+                                                type="text"
+                                                className="form-control"
+                                                onChange={handleChange}
+                                                id="firstName"
+                                                required=""
+                                            />
+                                        </div>
+                                        <div className="col-md-6">
+                                            <label htmlFor="lastName">
+                                                Last Name
+                                            </label>
+                                            <input
+                                                type="password"
+                                                className="form-control"
+                                                onChange={handleChange}
+                                                id="lastName"
+                                                required=""
+                                            />
+                                        </div>
+                                    </div>
+                                    <div className="form-row row">
+                                        <div className="col-md-12">
+                                            <label htmlFor="email">Email</label>
+                                            <input
+                                                type="email"
+                                                className="form-control"
+                                                onChange={handleChange}
+                                                id="email"
+                                                required=""
+                                            />
+                                        </div>
+                                    </div>
+                                    <div className="form-row row">
+                                        <div className="col-md-6">
+                                            <label htmlFor="address">
+                                                Address
+                                            </label>
+                                            <input
+                                                type="text"
+                                                className="form-control"
+                                                onChange={handleChange}
+                                                id="address"
+                                                required=""
+                                            />
+                                        </div>
+                                        <div className="col-md-6">
+                                            <label htmlFor="city">City</label>
+                                            <select
+                                                onChange={handleChange}
+                                                id="city"
+                                                className="form-control"
+                                                required=""
+                                                value={selectedCity}
                                             >
-                                                {city.name}
-                                            </option>
-                                        ))}
-                                    </select>
-                                </div>
-                            </div>
-                            <div className="row">
-                                <div className="form-group col">
-                                    <label className="form-label text-color-dark text-3">
-                                        Password{" "}
-                                        <span className="text-color-danger">
-                                            *
-                                        </span>
-                                    </label>
-                                    <input
-                                        onChange={handleChange}
-                                        id="password"
-                                        type="password"
-                                        defaultValue=""
-                                        className="form-control form-control-lg text-4"
-                                        required=""
-                                    />
-                                </div>
-                            </div>
-                            <div className="row">
-                                <div className="form-group col">
-                                    <p className="text-2 mb-2">
-                                        Your personal data will be used to
-                                        support your experience throughout this
-                                        website, to manage access to your
-                                        account, and for other purposes
-                                        described in our{" "}
-                                        <Link
-                                            to="#"
-                                            className="text-decoration-none"
-                                        >
-                                            privacy policy.
-                                        </Link>
-                                    </p>
-                                </div>
-                            </div>
-                            <div className="row">
-                                <div className="form-group col">
+                                                <option value="">
+                                                    Select a city
+                                                </option>
+                                                {cities.map((city) => (
+                                                    <option
+                                                        key={city._id}
+                                                        value={city._id}
+                                                    >
+                                                        {city.name}
+                                                    </option>
+                                                ))}
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div className="form-row row">
+                                        <div className="col-md-12">
+                                            <label htmlFor="password">
+                                                Password
+                                            </label>
+                                            <input
+                                                type="password"
+                                                className="form-control"
+                                                onChange={handleChange}
+                                                id="password"
+                                                required=""
+                                            />
+                                        </div>
+                                    </div>
                                     <button
                                         type="submit"
-                                        className="btn btn-dark btn-modern w-100 text-uppercase rounded-0 font-weight-bold text-3 py-3"
-                                        data-loading-text="Loading..."
+                                        className="btn btn-solid"
                                     >
                                         Register
                                     </button>
-                                    <div className="divider">
-                                        <span className="bg-light px-4 position-absolute left-50pct top-50pct transform3dxy-n50">
-                                            or
-                                        </span>
-                                    </div>
-                                    <Link
-                                        to="/login"
-                                        className="btn btn-primary-scale-2 btn-modern w-100 text-transform-none rounded-0 font-weight-bold align-items-center d-inline-flex justify-content-center text-3 py-3"
-                                        data-loading-text="Loading..."
-                                    >
-                                        Login
-                                    </Link>
-                                </div>
+                                </form>
                             </div>
-                        </form>
+                        </div>
                     </div>
                 </div>
-            </div>
-        </div>
+            </section>
+        </>
     );
 };
 
