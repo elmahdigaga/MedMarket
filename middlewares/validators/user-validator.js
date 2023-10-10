@@ -19,14 +19,17 @@ function userValidator(req, res, next) {
         email,
         location,
     });
-    if (error || !password || password.length < 8) {
-        return res
-            .status(400)
-            .json({
-                error: error
-                    ? error.message
-                    : "Password must be at least 8 characters long.",
-            });
+
+    if (error) {
+        return res.status(400).json({
+            error: error.message,
+        });
+    }
+
+    if (password && password.length < 8) {
+        return res.status(400).json({
+            error: "Password must be at least 8 characters long.",
+        });
     }
 
     next();
