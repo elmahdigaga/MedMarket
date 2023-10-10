@@ -56,13 +56,11 @@ const patchUser = async (req, res) => {
         userData.password = password;
     }
 
-    const updatedUser = await userModel.findOneAndUpdate(
-        { _id: id },
-        userData,
-        {
+    const updatedUser = await userModel
+        .findOneAndUpdate({ _id: id }, userData, {
             new: true,
-        }
-    );
+        })
+        .populate({ path: "location", populate: "city" });
 
     if (!updatedUser) {
         return res.status(404).json({ error: "User not found" });
