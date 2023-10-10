@@ -8,7 +8,6 @@ const userSchema = Joi.object({
         address: Joi.string().min(3).required().escapeHTML(),
         city: Joi.required(),
     },
-    password: Joi.string().min(8).escapeHTML(),
 });
 
 function userValidator(req, res, next) {
@@ -19,10 +18,15 @@ function userValidator(req, res, next) {
         lastName,
         email,
         location,
-        password,
     });
-    if (error) {
-        return res.status(400).json({ error: error.message });
+    if (error || !password || password.length < 8) {
+        return res
+            .status(400)
+            .json({
+                error: error
+                    ? error.message
+                    : "Password must be at least 8 characters long.",
+            });
     }
 
     next();
