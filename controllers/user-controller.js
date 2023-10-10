@@ -1,4 +1,5 @@
 const userModel = require("../models/user-model");
+const jwt = require("jsonwebtoken");
 
 const getUsers = async (req, res) => {
     const sortBy = req.query.sortBy ? req.query.sortBy : "_id";
@@ -51,15 +52,45 @@ const patchUser = async (req, res) => {
     const { firstName, lastName, email, location, password } = req.body;
 
     const userData = { firstName, lastName, email, location };
-    if (password !== undefined && password !== null && password !== "") {
+    if (password) {
         userData.password = password;
     }
 
-    const user = await userModel.findOneAndUpdate({ _id: id }, userData, {
-        new: true,
+    const updatedUser = await userModel.findOneAndUpdate(
+        { _id: id },
+        userData,
+        {
+            new: true,
+        }
+    );
+
+    if (!updatedUser) {
+        return res.status(404).json({ error: "User not found" });
+    }
+
+    const token = jwt.sign(
+        { _id: updatedUser._id, role: updatedUser.role },
+        process.env.JWT_SECRET
+    );
+
+    res.cookie("token", token, {
+        expire: new Date() + 86400000,
+        sameSite: "none",
+        httpOnly: "true",
+        secure: "true",
     });
 
-    res.status(200).json({ user });
+    res.status(200).json({
+        token,
+        user: {
+            _id: updatedUser._id,
+            firstName: updatedUser.firstName,
+            lastName: updatedUser.lastName,
+            email: updatedUser.email,
+            location: updatedUser.location,
+            role: updatedUser.role,
+        },
+    });
 };
 
 const deleteUser = async (req, res) => {
