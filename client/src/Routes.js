@@ -6,6 +6,7 @@ import Home from "./core/Home";
 import Login from "./auth/Login";
 import Register from "./auth/Register";
 import Profile from "./user/Profile";
+import BackToTop from "./core/BackToTop";
 
 const Routes = () => {
     return (
@@ -17,6 +18,7 @@ const Routes = () => {
                 <Route path="/register" exact component={Register} />
                 <Route path="/profile" exact component={Profile} />
             </Switch>
+            <BackToTop />
         </BrowserRouter>
     );
 };
