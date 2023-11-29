@@ -14,7 +14,11 @@ router.get(
     catchAsyncErr(orderController.getOrders)
 );
 
-router.get("/", requireLogin, catchAsyncErr(orderController.getOrdersByUserId));
+router.get(
+    "/user",
+    requireLogin,
+    catchAsyncErr(orderController.getOrdersByUserId)
+);
 
 router.get(
     "/:id",
