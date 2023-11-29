@@ -13,6 +13,20 @@ const getReviews = async (req, res) => {
     res.status(200).json({ reviews });
 };
 
+const getReviewsByProductId = async (req, res) => {};
+
+const getReviewsByUserId = async (req, res) => {
+    const reviews = await reviewModel
+        .find({ user: req.auth._id })
+        .populate("product");
+
+    if (reviews.length === 0) {
+        return res.status(404).json({ error: "No reviews found" });
+    }
+
+    res.status(200).json({ reviews });
+};
+
 const getReviewById = async (req, res) => {
     const { id } = req.params;
 
@@ -69,6 +83,8 @@ const deleteReview = async (req, res) => {
 
 module.exports = {
     getReviews,
+    getReviewsByProductId,
+    getReviewsByUserId,
     getReviewById,
     postReview,
     patchReview,
