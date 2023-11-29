@@ -5,17 +5,23 @@ const { idValidator } = require("../middlewares/validators/id-validator");
 const {
     reviewValidator,
 } = require("../middlewares/validators/review-validator");
-const { requireLogin } = require("../middlewares/auth");
+const { requireLogin, isAuth } = require("../middlewares/auth");
 
 const router = express.Router();
 
 router.get("/", catchAsyncErr(reviewController.getReviews));
 
-router.get("/", catchAsyncErr(reviewController.getReviewsByProductId));
+router.get(
+    "/product/:id",
+    idValidator,
+    catchAsyncErr(reviewController.getReviewsByProductId)
+);
 
 router.get(
-    "/",
+    "/user/:id",
     requireLogin,
+    idValidator,
+    isAuth,
     catchAsyncErr(reviewController.getReviewsByUserId)
 );
 
@@ -31,6 +37,7 @@ router.post(
 router.patch(
     "/:id",
     requireLogin,
+    isAuth,
     idValidator,
     reviewValidator,
     catchAsyncErr(reviewController.patchReview)
@@ -39,6 +46,7 @@ router.patch(
 router.delete(
     "/:id",
     requireLogin,
+    isAuth,
     idValidator,
     catchAsyncErr(reviewController.deleteReview)
 );

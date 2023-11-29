@@ -13,12 +13,22 @@ const getReviews = async (req, res) => {
     res.status(200).json({ reviews });
 };
 
-const getReviewsByProductId = async (req, res) => {};
+const getReviewsByProductId = async (req, res) => {
+    const { id } = req.params;
+
+    const reviews = await reviewModel.find({ product: id }).populate("user");
+
+    if (reviews.length === 0) {
+        return res.status(404).json({ error: "No reviews found" });
+    }
+
+    res.status(200).json({ reviews });
+};
 
 const getReviewsByUserId = async (req, res) => {
-    const reviews = await reviewModel
-        .find({ user: req.auth._id })
-        .populate("product");
+    const { id } = req.params;
+
+    const reviews = await reviewModel.find({ user: id }).populate("product");
 
     if (reviews.length === 0) {
         return res.status(404).json({ error: "No reviews found" });
