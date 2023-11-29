@@ -11,6 +11,14 @@ const router = express.Router();
 
 router.get("/", catchAsyncErr(reviewController.getReviews));
 
+router.get("/", catchAsyncErr(reviewController.getReviewsByProductId));
+
+router.get(
+    "/",
+    requireLogin,
+    catchAsyncErr(reviewController.getReviewsByUserId)
+);
+
 router.get("/:id", idValidator, catchAsyncErr(reviewController.getReviewById));
 
 router.post(
